@@ -26,6 +26,7 @@ jobs:
           yes | "$SDKM" --licenses >/dev/null || true
           "$SDKM" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
           echo "ANDROID_NDK_HOME=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$SDK/ndk/27.2.12479018" >> "$GITHUB_ENV"
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --locked
       - name: Static native host typecheck before cross compile
@@ -34,7 +35,7 @@ jobs:
       - name: Build SafeMeet real Rust native arm64 library
         working-directory: native
         run: |
-          cargo ndk -t arm64-v8a -p 26 -o ../android/app/src/main/jniLibs build --release --lib
+          cargo ndk -t arm64-v8a --platform 26 -o ../android/app/src/main/jniLibs build --release --lib
           test -s ../android/app/src/main/jniLibs/arm64-v8a/libsafemeet_bench.so
       - uses: gradle/actions/setup-gradle@v4
         with:
