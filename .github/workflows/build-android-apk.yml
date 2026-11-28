@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-24.04
@@ -48,6 +50,30 @@ jobs:
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
           unzip -l "$APK" | grep -F 'lib/arm64-v8a/libsafemeet_bench.so'
+      - name: Verify APK signature and manifest
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          BT="$ANDROID_SDK_ROOT/build-tools/35.0.0"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          "$BT/aapt2" dump badging "$APK" | head -20
+          "$BT/zipalign" -c -P 16 -v 4 "$APK" | tail -3
+          cp "$APK" SafeMeet-ARM64-Benchmark-debug.apk
+          sha256sum SafeMeet-ARM64-Benchmark-debug.apk
+      - name: Publish APK as a plain .apk (GitHub Release) and on branch apk-build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=apk-${{ github.run_number }}
+          gh release create "$TAG" SafeMeet-ARM64-Benchmark-debug.apk --title "SafeMeet ARM64 Benchmark APK (debug, run ${{ github.run_number }})" --notes "Debug-signed test build from ${{ github.sha }}. Not for distribution." --prerelease
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          mkdir -p /tmp/apkb && cp SafeMeet-ARM64-Benchmark-debug.apk /tmp/apkb/
+          git checkout --orphan apk-build
+          git rm -rq --cached .
+          cp /tmp/apkb/SafeMeet-ARM64-Benchmark-debug.apk .
+          git add -f SafeMeet-ARM64-Benchmark-debug.apk
+          git commit -qm "APK from ${{ github.sha }}"
+          git push -f origin apk-build
       - uses: actions/upload-artifact@v4
         with:
           name: SafeMeet-ARM64-Android-debug-APK
