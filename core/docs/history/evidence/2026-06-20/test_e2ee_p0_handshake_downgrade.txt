@@ -1,0 +1,22 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_handshake_downgrade
+TIMESTAMP: 2026-06-20T23:19:49.8135370+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 9 tests
+test pq_prekey_claim_exhaustion_is_not_silently_reused ... ok
+test pq_prekey_claim_missing_inventory_fails_closed_instead_of_falling_back ... ok
+test outbound_pqxdh_setup_rejects_initiator_bundle_substitution ... ok
+test outbound_pqxdh_setup_rejects_responder_bundle_substitution ... ok
+test initial_pqxdh_open_rejects_expected_identity_rebinding ... ok
+test initial_pqxdh_open_rejects_same_identity_initiator_key_replacement ... ok
+test initial_pqxdh_open_rejects_same_identity_responder_key_replacement ... ok
+test initial_pqxdh_open_rejects_wrong_classical_session_id ... ok
+test initial_pqxdh_open_rejects_wrong_responder_pq_private_key ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests\e2ee_p0_handshake_downgrade.rs (target\debug\deps\e2ee_p0_handshake_downgrade-a9b480598ebaa85a.exe)
+
+EXIT_CODE: 0

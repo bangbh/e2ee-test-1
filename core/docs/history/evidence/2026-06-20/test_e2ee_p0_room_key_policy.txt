@@ -1,0 +1,19 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_room_key_policy
+TIMESTAMP: 2026-06-20T23:19:43.3207584+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 6 tests
+test unverified_device_cannot_receive_room_key_under_require_verified_policy ... ok
+test room_key_for_bob_phone_cannot_be_opened_by_wrong_recipient_context ... ok
+test replayed_room_key_event_is_rejected_before_session_reinstall ... ok
+test non_pq_transport_cannot_seal_room_key_when_policy_requires_pq ... ok
+test verified_device_can_receive_and_use_room_key ... ok
+test blocked_revoked_and_removed_devices_cannot_receive_room_key ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests\e2ee_p0_room_key_policy.rs (target\debug\deps\e2ee_p0_room_key_policy-2e2c5333a72ef8e6.exe)
+
+EXIT_CODE: 0

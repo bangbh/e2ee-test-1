@@ -1,0 +1,12 @@
+{
+  "schema": "current_behavior_test_vector",
+  "name": "hybrid_aead::build_aad current raw-concat behavior",
+  "source_file": "hybrid_aead.rs",
+  "input": {
+    "session_id": "safemeet-olm-mlkem768-v2:0123456789abcdef"
+  },
+  "output": {
+    "aad_hex": "6d61747269782d766f646f7a656d61632d70712d6879627269642d616561642d7631736166656d6565742d6f6c6d2d6d6c6b656d3736382d76323a30313233343536373839616263646566"
+  },
+  "note": "This vector covers build_aad only. encrypt_payload uses random XChaCha20 nonce, so encryption output is intentionally not fixed here."
+}

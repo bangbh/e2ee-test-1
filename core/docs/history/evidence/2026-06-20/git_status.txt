@@ -1,0 +1,13 @@
+COMMAND: git -C C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production status --short
+TIMESTAMP: 2026-06-20T23:16:47.3621106+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+ M tests/e2ee_p2_backup_restore_negative_vectors.rs
+ M tests/e2ee_p2_envelope_negative_vectors.rs
+ M tests/e2ee_p2_identity_device_lifecycle_negative_vectors.rs
+ M tests/e2ee_p2_room_group_policy_negative_vectors.rs
+ M tests/e2ee_p2_secret_store_contract_negative_vectors.rs
+?? fuzz/Cargo.lock
+?? fuzz/target/
+
+EXIT_CODE: 0

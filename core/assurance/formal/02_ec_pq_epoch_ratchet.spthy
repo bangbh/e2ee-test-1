@@ -1,0 +1,171 @@
+theory SafeMeet_EC_PQ_Epoch_Ratchet
+begin
+
+/*
+ * SafeMeet symbolic model B: EC-PQ Epoch Ratchet.
+ *
+ * Security-critical abstractions:
+ * - fresh EC contribution per send;
+ * - sparse PQ epoch contribution;
+ * - final key depends on both branches and authenticated context;
+ * - receive state is staged before authentication/commit;
+ * - PQ private prekey consumption occurs only at authenticated commit;
+ * - a linear replay right allows one plaintext exposure per authentic envelope.
+ *
+ * Numeric bounds are checked by Rust tests/fuzzing rather than encoded here.
+ */
+
+builtins: hashing
+
+functions:
+  succ/1,
+  ec_pub/1,
+  ec_dh/2,
+  kem_pk/1,
+  kem_ct/2,
+  kem_ss_enc/2,
+  kem_ss_dec/2,
+  hkdf/3,
+  hybrid/3,
+  ctx/7,
+  aad/7,
+  aead_enc/3,
+  aead_dec/3
+
+equations:
+  ec_dh(x,ec_pub(y)) = ec_dh(y,ec_pub(x)),
+  kem_ss_dec(kem_ct(r, kem_pk(sk)), sk) = kem_ss_enc(r, kem_pk(sk)),
+  aead_dec(aead_enc(m,k,a), k, a) = m
+
+rule Init_Ratchet_Pair:
+  [ Fr(~a_recv), Fr(~b_recv), Fr(~a_pq_sk), Fr(~b_pq_sk), Fr(~pq0) ]
+  --[ RatchetPairInitialized($A,$B) ]->
+  [ RatchetState($A,$B,'sid','n0','e0','i0',~a_recv,ec_pub(~b_recv),~pq0),
+    RatchetState($B,$A,'sid','n0','e0','i0',~b_recv,ec_pub(~a_recv),~pq0),
+    PQPublicPrekey($A,'kidA',kem_pk(~a_pq_sk)),
+    PQPrivatePrekey($A,'kidA',~a_pq_sk),
+    PQPublicPrekey($B,'kidB',kem_pk(~b_pq_sk)),
+    PQPrivatePrekey($B,'kidB',~b_pq_sk) ]
+
+rule Send_Message_No_PQ_Update:
+  let eck  = h(<ec_dh(~next_ec,peerpk),sid,n>)
+      pqk  = h(<pqck,e,ei,n>)
+      cctx = ctx(sid,n,e,ei,ec_pub(~next_ec),'no-pq-update','none')
+      fk   = hybrid(eck,pqk,cctx)
+      ad   = aad(sid,n,e,ei,ec_pub(~next_ec),'no-pq-update','none')
+      env  = <'MPQFRAME-V2-EC-PQ-EPOCH',n,e,ei,ec_pub(~next_ec),'none',aead_enc(~m,fk,ad)>
+  in
+  [ RatchetState($A,$B,sid,n,e,ei,~recv,peerpk,pqck), Fr(~next_ec), Fr(~m) ]
+  --[ RatchetMessageSent($A,$B,n,e,ei,h(env)), SecretMessage(~m) ]->
+  [ Out(env),
+    RatchetState($A,$B,sid,succ(n),e,succ(ei),~next_ec,peerpk,h(<pqck,e,ei>)),
+    ReplayAcceptRight($B,$A,h(env)) ]
+
+rule Send_Message_With_PQ_Update:
+  let pct  = kem_ct(~r,bpk)
+      pss  = kem_ss_enc(~r,bpk)
+      ne   = succ(e)
+      pqck = hkdf(pss,h(<sid,ne,kid,pct>),'matrix-vodozemac-general-sparse-pq-epoch-chain-key-v1')
+      eck  = h(<ec_dh(~next_ec,peerpk),sid,n>)
+      pqk  = h(<pqck,ne,'i0',n>)
+      upd  = <ne,kid,pct>
+      cctx = ctx(sid,n,ne,'i0',ec_pub(~next_ec),'pq-update',upd)
+      fk   = hybrid(eck,pqk,cctx)
+      ad   = aad(sid,n,ne,'i0',ec_pub(~next_ec),'pq-update',upd)
+      env  = <'MPQFRAME-V2-EC-PQ-EPOCH',n,ne,'i0',ec_pub(~next_ec),upd,aead_enc(~m,fk,ad)>
+  in
+  [ RatchetState($A,$B,sid,n,e,ei,~recv,peerpk,oldpq),
+    PQPublicPrekey($B,kid,bpk),
+    Fr(~next_ec), Fr(~r), Fr(~m) ]
+  --[ RatchetMessageSent($A,$B,n,ne,'i0',h(env)),
+      PQEpochUpdateSent($A,$B,ne,kid), SecretMessage(~m) ]->
+  [ Out(env),
+    RatchetState($A,$B,sid,succ(n),ne,succ('i0'),~next_ec,peerpk,h(<pqck,ne,'i0'>)),
+    ReplayAcceptRight($B,$A,h(env)),
+    PQPublicPrekey($B,kid,bpk) ]
+
+rule Prepare_Receive_No_Update:
+  let eck  = h(<ec_dh(~brecv,senderpk),sid,n>)
+      pqk  = h(<pqck,e,ei,n>)
+      cctx = ctx(sid,n,e,ei,senderpk,'no-pq-update','none')
+      fk   = hybrid(eck,pqk,cctx)
+      ad   = aad(sid,n,e,ei,senderpk,'no-pq-update','none')
+      env  = <'MPQFRAME-V2-EC-PQ-EPOCH',n,e,ei,senderpk,'none',aead_enc(m,fk,ad)>
+  in
+  [ In(env),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,pqck),
+    ReplayAcceptRight($B,$A,h(env)) ]
+  --[ ReceivePrepared($B,$A,n,e,ei,h(env)), AuthenticationSucceeded($B,$A,n,e,ei) ]->
+  [ StagedReceive($B,$A,sid,n,e,ei,senderpk,pqck,m,h(env)),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,pqck) ]
+
+rule Prepare_Receive_With_Update:
+  let pss  = kem_ss_dec(pct,~b_pq_sk)
+      pqck = hkdf(pss,h(<sid,e,kid,pct>),'matrix-vodozemac-general-sparse-pq-epoch-chain-key-v1')
+      eck  = h(<ec_dh(~brecv,senderpk),sid,n>)
+      pqk  = h(<pqck,e,'i0',n>)
+      upd  = <e,kid,pct>
+      cctx = ctx(sid,n,e,'i0',senderpk,'pq-update',upd)
+      fk   = hybrid(eck,pqk,cctx)
+      ad   = aad(sid,n,e,'i0',senderpk,'pq-update',upd)
+      env  = <'MPQFRAME-V2-EC-PQ-EPOCH',n,e,'i0',senderpk,upd,aead_enc(m,fk,ad)>
+  in
+  [ In(env),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,oldpq),
+    PQPrivatePrekey($B,kid,~b_pq_sk),
+    ReplayAcceptRight($B,$A,h(env)) ]
+  --[ ReceivePrepared($B,$A,n,e,'i0',h(env)), AuthenticationSucceeded($B,$A,n,e,'i0'),
+      PQPrekeyPrepared($B,kid,e) ]->
+  [ StagedReceiveWithPrekey($B,$A,sid,n,e,'i0',senderpk,pqck,m,h(env),kid,~b_pq_sk),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,oldpq) ]
+
+rule Commit_Receive_No_Update:
+  [ StagedReceive($B,$A,sid,n,e,ei,senderpk,pqck,m,eh),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,pqck) ]
+  --[ ReceiveCommitted($B,$A,n,e,ei,eh), PlaintextExposed($B,$A,eh,m) ]->
+  [ RatchetState($B,$A,sid,succ(n),e,succ(ei),~brecv,senderpk,h(<pqck,e,ei>)) ]
+
+rule Commit_Receive_With_Update:
+  [ StagedReceiveWithPrekey($B,$A,sid,n,e,'i0',senderpk,pqck,m,eh,kid,~b_pq_sk),
+    RatchetState($B,$A,sid,bn,be,bei,~brecv,bpeer,oldpq) ]
+  --[ ReceiveCommitted($B,$A,n,e,'i0',eh), PlaintextExposed($B,$A,eh,m),
+      PQPrekeyConsumed($B,kid,e) ]->
+  [ RatchetState($B,$A,sid,succ(n),e,succ('i0'),~brecv,senderpk,h(<pqck,e,'i0'>)) ]
+
+/* Any non-authentic input may be rejected without changing the state fact. */
+rule Authentication_Failure:
+  [ In(x), RatchetState($B,$A,sid,n,e,ei,recv,peer,pqck) ]
+  --[ AuthenticationFailed($B,$A,h(x),n,e,ei) ]->
+  [ RatchetState($B,$A,sid,n,e,ei,recv,peer,pqck) ]
+
+lemma auth_failure_does_not_commit_same_event:
+  "All B A x n e ei #i.
+     AuthenticationFailed(B,A,x,n,e,ei)@i
+     ==> not(Ex eh #j. ReceiveCommitted(B,A,n,e,ei,eh)@j & #j = #i)"
+
+lemma plaintext_exposure_requires_commit:
+  "All B A eh m #i.
+     PlaintextExposed(B,A,eh,m)@i
+     ==> Ex n e ei #j. ReceiveCommitted(B,A,n,e,ei,eh)@j & #j = #i"
+
+lemma replay_exposes_plaintext_at_most_once:
+  "All B A eh m1 m2 #i #j.
+     PlaintextExposed(B,A,eh,m1)@i & PlaintextExposed(B,A,eh,m2)@j
+     ==> #i = #j"
+
+lemma pq_prekey_consumed_only_with_commit:
+  "All B kid e #i.
+     PQPrekeyConsumed(B,kid,e)@i
+     ==> Ex A n eh #j. ReceiveCommitted(B,A,n,e,'i0',eh)@j & #j = #i"
+
+rule Compromise_EC_State:
+  [ RatchetState($A,$B,sid,n,e,ei,recv,peer,pqck) ]
+  --[ ECStateCompromised($A,$B,n,e) ]->
+  [ RatchetState($A,$B,sid,n,e,ei,recv,peer,pqck), Out(recv) ]
+
+rule Compromise_PQ_State:
+  [ RatchetState($A,$B,sid,n,e,ei,recv,peer,pqck) ]
+  --[ PQStateCompromised($A,$B,n,e) ]->
+  [ RatchetState($A,$B,sid,n,e,ei,recv,peer,pqck), Out(pqck) ]
+
+end

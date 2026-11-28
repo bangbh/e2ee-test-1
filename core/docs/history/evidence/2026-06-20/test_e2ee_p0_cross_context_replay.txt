@@ -1,0 +1,18 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_cross_context_replay
+TIMESTAMP: 2026-06-20T23:19:46.5404767+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 5 tests
+test room_message_envelope_metadata_rebinding_is_rejected_before_aead_open ... ok
+test room_message_from_room_a_cannot_be_decrypted_by_room_b_session ... ok
+test sparse_triple_ciphertext_cannot_be_replayed_under_wrong_hybrid_session_id ... ok
+test room_key_event_header_rebinding_to_other_room_or_session_is_rejected ... ok
+test one_to_one_ciphertext_for_alice_bob_cannot_be_decrypted_by_independent_alice_mallory_world ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\e2ee_p0_cross_context_replay.rs (target\debug\deps\e2ee_p0_cross_context_replay-db1cb53f346f1b01.exe)
+
+EXIT_CODE: 0

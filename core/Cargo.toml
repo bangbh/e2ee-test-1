@@ -1,0 +1,75 @@
+[package]
+name = "safe-e2ee-core"
+version = "0.1.1"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+zeroize = "1"
+serde_json = "1"
+vodozemac = { version = "=0.11.2" }
+sha2 = "0.10"
+hkdf = "0.12"
+chacha20poly1305 = { version = "0.10", features = ["rand_core"] }
+
+# Production PQ / signature backend.
+pqcrypto-mlkem = { version = "0.1.1", optional = true }
+pqcrypto-mldsa = { version = "0.1", optional = true }
+pqcrypto-traits = { version = "0.3", optional = true }
+
+# Classical X25519 ratchet support.
+x25519-dalek = { version = "2", features = ["static_secrets"], optional = true }
+rand_core = { version = "0.6", features = ["getrandom"], optional = true }
+
+# Legacy/testing-only backend. Do not enable in production builds.
+pqcrypto-kyber = { version = "0.7", optional = true }
+
+# Optional pure-Rust ML-KEM backend for experiments/benchmarks only.
+ml-kem = { version = "0.3.0", default-features = false, features = ["getrandom", "zeroize"], optional = true }
+
+[features]
+default = []
+
+# Strict production profile for E2EE Phase 1.
+# Enables the canonical ML-KEM/ML-DSA/X25519 backend and is guarded in lib.rs
+# against test-support/legacy/experimental feature combinations.
+production = ["mlkem-pqcrypto"]
+test-support = []
+legacy-migration = []
+
+# Main backend used by the production E2EE profile.
+#
+# This feature intentionally enables all dependencies required by the production
+# E2EE modules compiled from lib.rs: ML-KEM, ML-DSA, X25519, rand_core, and
+# pqcrypto traits. It intentionally does NOT enable the legacy Kyber backend.
+mlkem-pqcrypto = [
+    "dep:pqcrypto-mlkem",
+    "dep:pqcrypto-mldsa",
+    "dep:pqcrypto-traits",
+    "dep:x25519-dalek",
+    "dep:rand_core",
+]
+
+# Compatibility alias for older commands/scripts.
+post-quantum = [
+    "mlkem-pqcrypto",
+]
+
+# Legacy Kyber support, only for isolated migration tests if needed.
+# Production graph must not enable this feature.
+kyber-legacy = [
+    "dep:pqcrypto-kyber",
+    "dep:pqcrypto-traits",
+]
+
+# Optional backend for experiments/benchmarks only.
+mlkem-rustcrypto = [
+    "dep:ml-kem",
+]
+
+# Experimental/all-backends test mode. This intentionally includes legacy code.
+post-quantum-all = [
+    "post-quantum",
+    "kyber-legacy",
+    "mlkem-rustcrypto",
+]

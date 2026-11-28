@@ -1,0 +1,1473 @@
+{
+  "schema": "safemeet-audit-manifest-v1",
+  "source_profile": "SafeMeet Core E2EE v1.1-pre-review remediation tree",
+  "generated_utc": "2026-08-20T08:47:18Z",
+  "file_count": 292,
+  "notes": [
+    "Historical execution logs under docs/history/evidence are retained for traceability and are not current release evidence.",
+    "Current release evidence must be regenerated from the exact source tree.",
+    "The sibling ../vodozemac dependency is not included in this core archive; see docs/architecture/DEPENDENCY_REPRODUCIBILITY.md."
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 303,
+      "sha256": "213f47cf3c4209ee86fc57cee8d79c56dddca2d610478351ededd1aab6cab84e"
+    },
+    {
+      "path": ".gitlab/CODEOWNERS",
+      "size": 702,
+      "sha256": "13209649cae615a112f10f4c4b2d5455b3220946ae4407ad42e037edf7035ead"
+    },
+    {
+      "path": ".gitlab-ci.example.yml",
+      "size": 1315,
+      "sha256": "2533cdd05dbac2d71e4e192688c67e92671f1cbfc5cb6eeb54891d0b37b56f50"
+    },
+    {
+      "path": "Cargo.lock",
+      "size": 32430,
+      "sha256": "2d4ae10cb7754c30e365a30f3baa07a1832bc66aefba154b2d68db56b03dc512"
+    },
+    {
+      "path": "Cargo.toml",
+      "size": 2226,
+      "sha256": "96f5efd2d7f41f19213f4b81882fc02a1a3898a5cdcbc2c4d1f2ef270ff4204a"
+    },
+    {
+      "path": "HOTFIX1_COMPILE_REPORT.md",
+      "size": 1290,
+      "sha256": "542ec305958f7d6e764073bdbe832b00034e7b1678441c8bc72aaf9cd216a825"
+    },
+    {
+      "path": "PRE_REVIEW_REMEDIATION_REPORT.md",
+      "size": 4976,
+      "sha256": "ed3c9e7e52239a6e2d243456c94a8d579d8bf40c3796e3844336a162b56561a2"
+    },
+    {
+      "path": "README.md",
+      "size": 2322,
+      "sha256": "bb01c84077a09f0c43123cba683a1a68aa1ed78724194b602fcf75251b39f897"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1434,
+      "sha256": "67909b6a4dca725386efbb9b20e94ec1450870b0318a9d4bbaf68b2498003471"
+    },
+    {
+      "path": "STATIC_VALIDATION_REPORT.txt",
+      "size": 2408,
+      "sha256": "4d145f69abacf4401f791a46b6bd8fb54fb60190394557ce359581e8a7515df9"
+    },
+    {
+      "path": "assurance/README.md",
+      "size": 1518,
+      "sha256": "4357c9ba3d1029e65d9ec18ec643533b8f7642551c486441f40b7332794688cf"
+    },
+    {
+      "path": "assurance/audit/AUDITOR_SCOPE_OF_WORK.md",
+      "size": 2664,
+      "sha256": "6ae9d091207f1f6f6588b66a29ad07f8afd82984b19296c85616e97f540ad43f"
+    },
+    {
+      "path": "assurance/audit/AUDIT_ARTIFACT_INDEX.md",
+      "size": 1636,
+      "sha256": "97b318a3c8ff25fa38fca179cb50a759eb65df5ea67f5ab274d402fcfaa7d3f9"
+    },
+    {
+      "path": "assurance/audit/CLAIM_EVIDENCE_MATRIX.md",
+      "size": 2306,
+      "sha256": "eeae184d4def41acbe524bd2d5f6196e592cbc7f9d4a8db52363d6905eceb49a"
+    },
+    {
+      "path": "assurance/audit/PEER_REVIEW_REQUEST.md",
+      "size": 1984,
+      "sha256": "96a1efc29fb358d38b9294095bc703d8b1bfbeeeee928300bc7f40d024f0204b"
+    },
+    {
+      "path": "assurance/audit/RELEASE_GATES.md",
+      "size": 1828,
+      "sha256": "bea3d6b424339a531567102e11a00642099bc9fb3d6ad5680b660ecbc6f09240"
+    },
+    {
+      "path": "assurance/formal/01_olm_mlkem_binding.spthy",
+      "size": 3178,
+      "sha256": "f04610edb8b23f489c48bbb847f685619d94477a53b185424a90c37c2bf9eec5"
+    },
+    {
+      "path": "assurance/formal/02_ec_pq_epoch_ratchet.spthy",
+      "size": 6583,
+      "sha256": "5813e37fcb52ec58accdf54453db02b34d82b77b26983444de6c9feff1d549c9"
+    },
+    {
+      "path": "assurance/formal/03_combined_e2ee.spthy",
+      "size": 1923,
+      "sha256": "d5b0b34a7dcf4d9262cf9ead58a51e56d2cda2586ec7964d5a247c37c2505eed"
+    },
+    {
+      "path": "assurance/formal/MODEL_TO_RUST_MAP.md",
+      "size": 2689,
+      "sha256": "4fec70bc0a9ef4e92df5852969030cc736d0678001ad6d5a23ea278defcf663a"
+    },
+    {
+      "path": "assurance/formal/README.md",
+      "size": 2836,
+      "sha256": "c649c89dc51fde2af5c5564b6ec29c396c8505fa758ef7fd455e965c9a2b504e"
+    },
+    {
+      "path": "assurance/security_analysis/SafeMeet_Core_E2EE_Security_Analysis_v1.0.docx",
+      "size": 52541,
+      "sha256": "a9b0a52d0cf144871990165fe1dde79a3f4a54ae5e9652d62276bcfbcc906324"
+    },
+    {
+      "path": "docs/architecture/DEPENDENCY_REPRODUCIBILITY.md",
+      "size": 846,
+      "sha256": "5b664cd7e1589f75be134fac9a30d7a335802ef00dbe749b33c3a3177ae76123"
+    },
+    {
+      "path": "docs/architecture/PROJECT_STRUCTURE.md",
+      "size": 1644,
+      "sha256": "1cb0bd18fe323ec45b785ce8c5a239304522493ac1af8b2067eae1be6d9cf1cd"
+    },
+    {
+      "path": "docs/architecture/STRUCTURE_REFACTOR_REPORT.md",
+      "size": 2958,
+      "sha256": "70c91c6e9000e8f066236050811a7fd85d170669ce35eb036f181be97c2565ba"
+    },
+    {
+      "path": "docs/audit/API_SURFACE_REVIEW.md",
+      "size": 1036,
+      "sha256": "49a27ccc593a63b442b44660f63c87e93762f17272328101f545213db3e73128"
+    },
+    {
+      "path": "docs/audit/AUDITOR_REVIEW_GUIDE.md",
+      "size": 1566,
+      "sha256": "a5e3825fc4c09270999649ab38ed5bc4d8b47527c5b11cc04b75b5a7ccafaf11"
+    },
+    {
+      "path": "docs/audit/AUDIT_PACKAGE_README.md",
+      "size": 1777,
+      "sha256": "67ddedbc7f7e0deda86ca82027d326b813d24e86a1346c1c61b90bdaaaaa92b2"
+    },
+    {
+      "path": "docs/audit/AUDIT_PREP.md",
+      "size": 1547,
+      "sha256": "1dc3fbd066f9fbf428742957bfed30158b67e6deddfd3749ce604eb4bd32edbb"
+    },
+    {
+      "path": "docs/audit/CRYPTO_BOUNDARY_MAP.md",
+      "size": 1400,
+      "sha256": "f5861b2471c2ae9031561bf5310a26369eb61398c72e96b9106e184a03123a58"
+    },
+    {
+      "path": "docs/audit/DOMAIN_REGISTRY.generated.md",
+      "size": 3281,
+      "sha256": "69df3d1e08cb9f3b5358fd6e7ab33facc3dbe51d8173c8498bd2ea482b31d178"
+    },
+    {
+      "path": "docs/audit/KNOWN_LIMITATIONS_AND_RISK_REGISTER.md",
+      "size": 1676,
+      "sha256": "bddec8214fcd33041347307021e986395fa327fbc3f3d4056e1ada68a3736eb5"
+    },
+    {
+      "path": "docs/audit/PROTOCOL_SECURITY_SPEC.md",
+      "size": 3726,
+      "sha256": "6f34d20aeda2cba5ea58149d3a1c10a73b3483be3fa4ced24ab37274b4b3aa21"
+    },
+    {
+      "path": "docs/audit/SECURITY_INVARIANTS.md",
+      "size": 2864,
+      "sha256": "a1d303de96a82bf6ca0441fb1c3d10bab2b4e0d3c25414f2084f6d0b789cb8c1"
+    },
+    {
+      "path": "docs/audit/TEST_AND_NEGATIVE_VECTOR_INDEX.md",
+      "size": 2325,
+      "sha256": "739152fa31ab029790bf028e390536bc84b54fce96a18713c68a2b3075687487"
+    },
+    {
+      "path": "docs/audit/THREAT_MODEL_TRACEABILITY.md",
+      "size": 2033,
+      "sha256": "a911dc7a6a333b68533ecf5394455770c67c103246c40adb48fa2a861ce646ac"
+    },
+    {
+      "path": "docs/history/README.md",
+      "size": 416,
+      "sha256": "d888bf8ede85c567524dabc355aabdefefeb49852d66471b0afd7016a337b696"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/README.md",
+      "size": 334,
+      "sha256": "1a3e8c1face4f0741b9fcfbb9eb0a4756c08c7f7ba5c8b71517c49677b947ae5"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/SUMMARY.txt",
+      "size": 1941,
+      "sha256": "5700f917f52152cc72cc5c59cc9dd7724442cf1d6ab6cb56bcafea79bc0d7c70"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/cargo_clippy.txt",
+      "size": 2227,
+      "sha256": "272d6bfb99a58f2e3d9c336ae7a9f4c28e75a26fd67174173bccdb08161bd663"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/cargo_fmt_check.txt",
+      "size": 164,
+      "sha256": "dc09fe2fac9ef6bbd82e229bd131d1f20682e2cc4365f1a2d8c7645aa8d5efbd"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/cargo_test_full.txt",
+      "size": 49912,
+      "sha256": "74676d9c6b44bde67e84bf9cc2b948265837423ac03b9b7606a522044f19949b"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/cargo_test_tests.txt",
+      "size": 49780,
+      "sha256": "4b6f69bca42a4031e0f6c30d0fc141a82cae4d3f4a57290825adaf3344402d57"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/cargo_version.txt",
+      "size": 198,
+      "sha256": "36cc356e5a10ef9b13ce10a7276c92e0176062650dc5abd77b9e79c9cbc89f91"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/git_rev_parse_head.txt",
+      "size": 267,
+      "sha256": "64d51be7858cdb2fb39a40f55820e22e8ef6e0820f4b6ea23aa267545aac27ee"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/git_status.txt",
+      "size": 536,
+      "sha256": "038137213f656651a8d9e3bd0fa15efefe2c51426f43569207640c2054321da3"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/rustc_version.txt",
+      "size": 198,
+      "sha256": "2fd8d2b90c8240ae42015d6fd5dd5cbbca03347e553c9e4d6f503ca60a07038e"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_alice_bob_full_system_flow.txt",
+      "size": 804,
+      "sha256": "141e0a91ffdb4cbf77e3690fcf5806ae06b7ab2ccc91ab89535eed8818938807"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_anti_rollback_marker.txt",
+      "size": 1087,
+      "sha256": "da765ae103115ef20da1b35949b8e73636004605ffa7e87b74388d6d5ecc8ed6"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_common_smoke.txt",
+      "size": 574,
+      "sha256": "2db980944121e9072baf3760b1c4229e4bb3c41312984b47f219152f335a6c95"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_concurrency_race.txt",
+      "size": 844,
+      "sha256": "d3bbc4bd2c57926d86522d1299189a9c448f6081f7b21a8d0c86dc8ca9230ce6"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_cross_context_replay.txt",
+      "size": 971,
+      "sha256": "c3c9b0e34948241bc7c5757f4870559adfe87c6ad612a6f93e547207739b5985"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_handshake_downgrade.txt",
+      "size": 1189,
+      "sha256": "312634c2580db3e4aa146e6ddd8bda56536db55b99a683a91d156ea6358f0bb9"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_multi_device_rotation.txt",
+      "size": 960,
+      "sha256": "e645c5c1367b84842ea726673fece4c8bb99847c7eb1426e020d2e1a5d3800c9"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_parser_negative_vectors.txt",
+      "size": 1010,
+      "sha256": "743dfaca7796f714043548245f9c08a6030909f12429330291901df54844f3ca"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_room_epoch_policy.txt",
+      "size": 896,
+      "sha256": "a7dbf20399622e3f8943416682a5d5010ca3c118da8069e6e265d1d54d40a8ae"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_room_key_policy.txt",
+      "size": 968,
+      "sha256": "0d7025cc9bf120e690290afa430e9a8c390ed804fa0e090d38d8b34f7b94bcd0"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p0_storage_rollback.txt",
+      "size": 1350,
+      "sha256": "4cad1d2ecccc43b88fb7b53e013618961ddae8156cce1c278414f8e9d9b21aec"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p1_backup_export_recovery.txt",
+      "size": 1025,
+      "sha256": "fc1f0f6707f3427cac793fcd7301bddd81a8e817f6258cbb8767e9f2f8bdf741"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p1_identity_evidence_kt_cross_signing.txt",
+      "size": 1046,
+      "sha256": "b4eaab6dbc0d5bd3e8f946e7718ab80a324acc451c33b3f897b49cc42d77bbd4"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p1_release_audit_gate.txt",
+      "size": 763,
+      "sha256": "f4f57e5bb55e9f4cdee95f8fe64d0622bc6e88c399b315e8f5963e1c15888fac"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p1_secret_store_redaction_contract.txt",
+      "size": 937,
+      "sha256": "5dd3f62bcf8fadb27f16b57434f99ed317771ebbe831d0ea040f5e74511612c6"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p2_production_api_surface.txt",
+      "size": 677,
+      "sha256": "0e934db44c91a6402434e843ef700989183fa491fd7b5faa6518bde2b3f1a898"
+    },
+    {
+      "path": "docs/history/evidence/2026-06-20/test_e2ee_p2_transactional_decrypt_contract.txt",
+      "size": 927,
+      "sha256": "f10fdd6238965710eaacb4a9dab0ba6acf08b0a186bbccfbb163190e2dfd8a4e"
+    },
+    {
+      "path": "docs/history/evidence/v1.0-baseline/README.md",
+      "size": 343,
+      "sha256": "03bb44d3222a9c312cbcc8a604d95bf3820083002213661828abbaae3cd10df9"
+    },
+    {
+      "path": "docs/history/evidence/v1.0-baseline/final_evidence.txt",
+      "size": 125624,
+      "sha256": "bd783f64bed1b94517c0b3c13dedd395ddc044e2dbfcc4bd691cc0098e2ff9a4"
+    },
+    {
+      "path": "docs/history/phases/PHASE10_RELEASE_HYGIENE_AUDIT_PREP.md",
+      "size": 2474,
+      "sha256": "55b15597315774f8d5d9d8415a2046802a7c3e35ca0fb9fe580ef635653e0603"
+    },
+    {
+      "path": "docs/history/phases/PHASE11_SECURITY_REVIEW_AUDIT_PACKAGE.md",
+      "size": 2244,
+      "sha256": "cf3bafc6e8095bcdaa9a3e032bd46b6cbb9fbbd865494e5d0e1b6390eb9658a7"
+    },
+    {
+      "path": "docs/history/phases/PHASE5_IDENTITY_TRUST_DEVICE_STATE_HARDENING.md",
+      "size": 2633,
+      "sha256": "e5e6d3002ff7c3d2c56fd99052eff69b40b87675f143c5c62b6c7703c4e65b1d"
+    },
+    {
+      "path": "docs/history/phases/PHASE6_ROOM_GROUP_KEY_HARDENING.md",
+      "size": 2456,
+      "sha256": "8ec84bb1d019a863410c9c6200658dd268c99c83d33134df7ec8799f8eecc069"
+    },
+    {
+      "path": "docs/history/phases/PHASE7_PARSER_ENVELOPE_NEGATIVE_VECTORS.md",
+      "size": 2662,
+      "sha256": "942736bb81b36ac8152cdbfdc6f7bd9dcf98c30989ebfb6b649418e47b00d747"
+    },
+    {
+      "path": "docs/history/phases/PHASE8_KEY_TRANSPARENCY_CROSS_SIGNING_INTERFACE.md",
+      "size": 2058,
+      "sha256": "86d7d61f724ef9710bdefae65df1131974aebc8829a4e59b3f802ed53f1a8932"
+    },
+    {
+      "path": "docs/history/phases/PHASE9_BACKUP_EXPORT_ENCRYPTION_ENVELOPE.md",
+      "size": 2580,
+      "sha256": "0755a9aa1713e0080bd15fb8d43a1fdf1e8c66aaf716e5c0e0e68aba41c82ad1"
+    },
+    {
+      "path": "docs/history/reports/E2EE_CRASH_CONSISTENCY_P3.md",
+      "size": 1267,
+      "sha256": "6d421dbca9e3cebfb51e3cb6fbe97d8a346169cf6308ab9beb35b5c2213dc67d"
+    },
+    {
+      "path": "docs/history/reports/E2EE_CRYPTO_AUDIT_CHECKLIST_P2.md",
+      "size": 2119,
+      "sha256": "0af33a720bb2ddbb71185bd3ecd94a20981a54a344313cdd228ae3b38c0ad237"
+    },
+    {
+      "path": "docs/history/reports/E2EE_PRODUCTION_MIGRATION_P3.md",
+      "size": 1449,
+      "sha256": "1ad8ebaf6732ce77cd29afadb05a165f20578607eb69b9632253cf9e2734ca37"
+    },
+    {
+      "path": "docs/history/reports/E2EE_PRODUCTION_THREAT_MODEL_P2.md",
+      "size": 2145,
+      "sha256": "af8a860c87d73cffadbe7d72c66c5613bea9194f0f1d5b97ec951d726d81a6bd"
+    },
+    {
+      "path": "docs/history/reports/FINAL_FULL_PROJECT_README.md",
+      "size": 2591,
+      "sha256": "2896afa648dd66227c7b26dbc523d507b1d706bb3dd18cc2c0ad65dc4b572eaa"
+    },
+    {
+      "path": "docs/history/reports/GROUP_CORE_UPGRADE_G1_G5_README.md",
+      "size": 3597,
+      "sha256": "e682e1383aefdde2b1516edbb6eb1ec0de3fb5111c1a24115f19903c013a864b"
+    },
+    {
+      "path": "docs/history/reports/P0_P1_CONSOLIDATED_HOTFIX_README.md",
+      "size": 1783,
+      "sha256": "b3040acf59887e8d0272ef54bb2176a98a95d96009db4e17dfce49ba04dbb27e"
+    },
+    {
+      "path": "docs/history/reports/P1_SECURITY_HARDENING_README.md",
+      "size": 2462,
+      "sha256": "0046c1e4412292ce0f66a4328992df0a3d2c46264177523c00aeb54b9c56bb13"
+    },
+    {
+      "path": "docs/history/reports/P2_E2EE_ASSURANCE_README.md",
+      "size": 1700,
+      "sha256": "45ea5755ce1ecaa93c4777eca22c4edfc3cca999dbf474ec617b2a75e53b0316"
+    },
+    {
+      "path": "docs/history/reports/P3_E2EE_PRODUCTIONIZATION_README.md",
+      "size": 2709,
+      "sha256": "c11a3e044d4529bdf7b3323687e62b047b1734b3b5b8565b1f7f100f5fba6c97"
+    },
+    {
+      "path": "docs/history/reports/PRODUCTION_CLEANUP_REPORT.md",
+      "size": 1323,
+      "sha256": "7aabb1212927a56d1bafca0f5cc3ae7f2d8e173ba00d7c04e0e9006c1671e2b2"
+    },
+    {
+      "path": "docs/history/reports/PROTOCOL_NAMING_MIGRATION.md",
+      "size": 1629,
+      "sha256": "a0c8a196a2c7ff06429ec7bc11ac688b41876ba9012ce052e7c14c3f498f2e34"
+    },
+    {
+      "path": "docs/history/reports/README_BEFORE_STRUCTURE_REFACTOR.md",
+      "size": 4194,
+      "sha256": "bda40461c7f92d4465b02d6493559a935eb0e8918557de564127f09880868dc5"
+    },
+    {
+      "path": "docs/history/reports/TEST_VECTOR_FIX_NOTE.md",
+      "size": 643,
+      "sha256": "e7ada15552a88deffebca36137c49c3bcef241ed17799dff7e6ac41a0d2d8b0f"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT1_CHANGELOG.md",
+      "size": 1059,
+      "sha256": "cb8d1e38cc60cba4e493f5d945dc014bb361361bc4c7d5dd7401fc500a49feba"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT1_README_VI.md",
+      "size": 4640,
+      "sha256": "57719a361d87a22c61e3af667d070a7ac62ea3dd849ccd51ec3bf9483b33c160"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT1_UPDATE_REPORT.md",
+      "size": 2189,
+      "sha256": "31da4dfcecf3344fbd0db0c9e7da07efe0565d62d8a3c8da9f19b123a36446ab"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT2_CHANGELOG.md",
+      "size": 728,
+      "sha256": "4e28316a1501db1e8694c23418a9a1495c36ff538e6760f41ee116a8b0d0fa34"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT2_FINAL_APPLY_README_VI.md",
+      "size": 953,
+      "sha256": "e53ccf6705b9ea60895137bf7a764911c96fe3d6881b3c8a26da45ee45d1aaaa"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT2_HKDF_COMBINER.md",
+      "size": 1850,
+      "sha256": "6e8be8e0302f48ea2bf3b900814956f27fc444425922e5dd7b4a6027622889e6"
+    },
+    {
+      "path": "docs/history/sprints/SPRINT2_README_VI.md",
+      "size": 1422,
+      "sha256": "6399040c6077574830d86ab3e4e315d474fffb91f19ad8f18359f6833fdb7c6e"
+    },
+    {
+      "path": "docs/history/steps/STEP10_STEP12_FINAL_P0_FILES_README.md",
+      "size": 2576,
+      "sha256": "caccd54b81fb46828adcc2aca9db6728809e8442383b51bd84d170fd96a2b844"
+    },
+    {
+      "path": "docs/history/steps/STEP1_TEST_HELPER_REFACTOR_README.md",
+      "size": 1147,
+      "sha256": "b52ca8e158982eabe555c56183db60b2f8d23a5ae269ae2c6a44c00a02d585a0"
+    },
+    {
+      "path": "docs/history/steps/STEP2_STEP3_P0_TESTS_README.md",
+      "size": 1970,
+      "sha256": "32b3b12cce5e12df51f2b7aaeb48945192a888e1a5e3919f0e09475d87221bce"
+    },
+    {
+      "path": "docs/history/steps/STEP4_CORE_E2EE_HARDENING_README.md",
+      "size": 2180,
+      "sha256": "8f8c3b86e4eefec8546f85b751d942122ebda0eaa4667753dc182946b0b25047"
+    },
+    {
+      "path": "docs/history/steps/STEP5_CROSS_CONTEXT_REPLAY_README.md",
+      "size": 1240,
+      "sha256": "583db85d73fd96ab2b23e9163db1ed4a5a68f0347e0bc4ad92c1ee00a6ed5224"
+    },
+    {
+      "path": "docs/history/steps/STEP6_STORAGE_ROLLBACK_README.md",
+      "size": 1283,
+      "sha256": "22e082e32f6578268d4dc45dc30f8d5fa3eb96ad38d6dd755d4eb3642413b2fb"
+    },
+    {
+      "path": "docs/history/steps/STEP7_PARSER_NEGATIVE_VECTORS_README.md",
+      "size": 1260,
+      "sha256": "e2484bd91b753b2e48cc1e72d6c57bed87c2034ae0d0412f80634f1beb6825d9"
+    },
+    {
+      "path": "docs/history/steps/STEP8_HANDSHAKE_DOWNGRADE_README.md",
+      "size": 1202,
+      "sha256": "e04ac6a4b9ee25aea05961d102c2fd6bef925f0835240227b13eaa689c355688"
+    },
+    {
+      "path": "docs/security/AUDIT_EVIDENCE.md",
+      "size": 2680,
+      "sha256": "301fde064e247fcfe02f8aac7c2e90f905575fd04eafd68ad4048ba7d5a5916c"
+    },
+    {
+      "path": "docs/security/EVIDENCE_COLLECTION_WINDOWS.md",
+      "size": 1121,
+      "sha256": "e773e535f58d92a001f420d4fe5df9205a3997b71b9435a5f04f2f40d7f4d56c"
+    },
+    {
+      "path": "docs/security/KNOWN_LIMITATIONS.md",
+      "size": 2977,
+      "sha256": "2048110f41438746554d20d330c150a0bd798b83cfefa92d508c84392df12544"
+    },
+    {
+      "path": "docs/security/P0_P1_TEST_RESULTS_TEMPLATE.md",
+      "size": 2440,
+      "sha256": "8b75899344b05e0d5fc4ac01c089bd1b0d8742990016f30ce838352e8bd2ebb3"
+    },
+    {
+      "path": "docs/security/P1_AUDIT_EVIDENCE_GUIDE.md",
+      "size": 1454,
+      "sha256": "19ce34dd0e2f2deab4d9abba182c8730991086d0a008e2acca3a3e36ccc3f0a3"
+    },
+    {
+      "path": "docs/security/P1_SECURITY_HARDENING_CHECKLIST.md",
+      "size": 2851,
+      "sha256": "c2e3147c0c802ff21db3d3442b08f8bc45e041432587c186b39447bfc94c18b0"
+    },
+    {
+      "path": "docs/security/P1_TEST_MATRIX.md",
+      "size": 1452,
+      "sha256": "18b936c7b288054f5da75ca99978e5f4a3f54ff8a0e16810cd683b9396959efc"
+    },
+    {
+      "path": "docs/security/RELEASE_CHECKLIST.md",
+      "size": 2917,
+      "sha256": "92c17a1adf127f5c29f7fafa375cd94a47c8bbf899c1542aaab9e6200d1cacc4"
+    },
+    {
+      "path": "docs/security/SECURITY_ARCHITECTURE_OVERVIEW.md",
+      "size": 4442,
+      "sha256": "a865cc6627827040438692f7a6ba4133a60f96d4f88fabc746122e48ee0e551b"
+    },
+    {
+      "path": "docs/security/SECURITY_REVIEW_INDEX.md",
+      "size": 1808,
+      "sha256": "06dc4c1baabc92aa7e76c244624be04a61c6fe92ee18363aaa38a60bad3a7257"
+    },
+    {
+      "path": "docs/security/SECURITY_TEST_MATRIX.md",
+      "size": 3880,
+      "sha256": "880380099a7a2bd47bb2475663e1a5ec690c7db2dbca2f2639dad33944de6ffc"
+    },
+    {
+      "path": "docs/security/THREAT_MODEL.md",
+      "size": 4091,
+      "sha256": "6831488760723c23a993dfdfdb9662df59a1bbb24be4358ab49b9570ca3d8431"
+    },
+    {
+      "path": "docs/security/evidence/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/security/evidence/README.md",
+      "size": 622,
+      "sha256": "7e8c874364669bb6aa83db2a9094762b13dc19a4badcb8e538c601e696bb623f"
+    },
+    {
+      "path": "docs/test_vectors/e2ee_state_envelope_v1.json",
+      "size": 901,
+      "sha256": "f07f4d1c9331dfa1a4db86d66c21de4dea157d90f24499fb47852bdfe2666640"
+    },
+    {
+      "path": "examples/integration_snippet.rs",
+      "size": 2125,
+      "sha256": "6093880bb1536c897b31db4a22fd7ad1a76751103ebd448470ab5ff67f0c87a3"
+    },
+    {
+      "path": "fuzz/Cargo.lock",
+      "size": 23720,
+      "sha256": "038978c2ae6e83450b1c63c9788e009dd1cd179333f34b2403b6e1adcb198323"
+    },
+    {
+      "path": "fuzz/Cargo.toml",
+      "size": 757,
+      "sha256": "a6e20cb535f184e970938c934f279a70c8c11bdfd427f4a4bdd9d68417c2b490"
+    },
+    {
+      "path": "fuzz/fuzz_targets/backup_envelope_fuzz.rs",
+      "size": 1062,
+      "sha256": "d24998f74c6da0bfcb4d57bf4f3c74b5a1fa94690d132d19aff25cdd42049f3d"
+    },
+    {
+      "path": "fuzz/fuzz_targets/protocol_frame_fuzz.rs",
+      "size": 2475,
+      "sha256": "bec5384b18a610af6777f25e9349e77fb15df6416f63f1171612fae517693115"
+    },
+    {
+      "path": "fuzz/fuzz_targets/room_key_envelope_fuzz.rs",
+      "size": 3207,
+      "sha256": "3696773baf8d584b7e03e9bf9beb8709e81ce63369a4fe395d8906a04e5a3189"
+    },
+    {
+      "path": "fuzz/fuzz_targets/verified_room_state_fuzz.rs",
+      "size": 4220,
+      "sha256": "41db875362879cdfb5c36cb87d50142951516558102b782be690d99a328f36b2"
+    },
+    {
+      "path": "patches/add_anti_rollback_to_lib_rs.diff",
+      "size": 230,
+      "sha256": "1cab695823e1c0626375709a975a86e0c5ed0be7c3026c2e15ba63f321e6d901"
+    },
+    {
+      "path": "patches/history/EVIDENCE_SCRIPT_FIX.patch",
+      "size": 20368,
+      "sha256": "4e0364b3456d8842dda0f676c86d5621efd790cd5c6ab676fad8475544e99008"
+    },
+    {
+      "path": "patches/p0_verified_room_state_production_safety.diff",
+      "size": 24722,
+      "sha256": "f1d4e597ab1abebd4a6b7de71950fa036c2adf9e0b23b8d741057fa125b18a87"
+    },
+    {
+      "path": "scripts/README.md",
+      "size": 496,
+      "sha256": "7b9449edb2dc61de9a7713ae2b739fec7158e79901a3b01789c593890cca75d6"
+    },
+    {
+      "path": "scripts/audit/collect_audit_evidence.ps1",
+      "size": 11047,
+      "sha256": "d430409dc77735bf24832f75f0c227a4cfe6b8a296665c49ecb1458ef3bc2274"
+    },
+    {
+      "path": "scripts/audit/collect_audit_evidence.sh",
+      "size": 4697,
+      "sha256": "435576c92814182a51061fa3c7b15a078775726e190b12d58db5d3f4d8b01f6e"
+    },
+    {
+      "path": "scripts/audit/generate_audit_manifest.py",
+      "size": 2297,
+      "sha256": "160ad8638dd9fb05e1af0873790b450b7075aa11576639f69051076ee3843c32"
+    },
+    {
+      "path": "scripts/audit/generate_domain_registry.py",
+      "size": 1495,
+      "sha256": "ab160233fefc04928b306cdff9e4dae843704359e4d78285ce0f668315212f38"
+    },
+    {
+      "path": "scripts/audit/generate_full_manifest.py",
+      "size": 1321,
+      "sha256": "59df2ba466219fef1f6c6e8b930ef57a806da85758f2186ce1ef109696d09c9b"
+    },
+    {
+      "path": "scripts/audit/run_audit_package_checks.ps1",
+      "size": 675,
+      "sha256": "9d9130cd611a95ba333a16ef794cc8eb962230a67623b5b18b790c2aa71b85c3"
+    },
+    {
+      "path": "scripts/audit/run_audit_package_checks.sh",
+      "size": 593,
+      "sha256": "5665e7a813ef861d30f0777a0b8b2f7eefe70f5c92fa51193180cf2e2f490138"
+    },
+    {
+      "path": "scripts/audit/run_tamarin_evidence.ps1",
+      "size": 1975,
+      "sha256": "2d6d655aefb52520892d12ffd0ae51d9bd5b2e01feeb27c06f6d753bad7a3d27"
+    },
+    {
+      "path": "scripts/audit/run_tamarin_evidence.sh",
+      "size": 1549,
+      "sha256": "dffd448de97719a749c422b0f467b15b695e2a15e0a31b1cb019180e30bab663"
+    },
+    {
+      "path": "scripts/ci/check_pre_review_remediations.py",
+      "size": 4042,
+      "sha256": "e3ee22887aa387dea0e86f92358b102ffb3abc9890c721a01f0fc818d40cd00c"
+    },
+    {
+      "path": "scripts/ci/check_release_hygiene.py",
+      "size": 3651,
+      "sha256": "942b9c90213c05468ed82c0c30d394647c1edd4ed368e34bd1a314538fa00e1e"
+    },
+    {
+      "path": "scripts/ci/run_production_checks.ps1",
+      "size": 1707,
+      "sha256": "032fd599c4dbef65ba45bf6a1118b0dcc1bf37387e2f99458c65e710e8191eb0"
+    },
+    {
+      "path": "scripts/ci/run_production_checks.sh",
+      "size": 1532,
+      "sha256": "4d086525d8f1e2c19b40968c6d8fa76eb0347c3a1ee3691e4a370e919b3af7ba"
+    },
+    {
+      "path": "scripts/maintenance/apply_behavior_vector_fix.ps1",
+      "size": 1774,
+      "sha256": "d6e7c17331a5eb84bd1835f5a5e5118164d5b92639c4c421d94ad28a2583ea51"
+    },
+    {
+      "path": "scripts/maintenance/apply_transaction_helpers_fix.ps1",
+      "size": 3070,
+      "sha256": "3715d808707455160702932bfc6372c88407cae9b3d815c1797597c17a136061"
+    },
+    {
+      "path": "scripts/maintenance/fix_evidence_issues_local.ps1",
+      "size": 3756,
+      "sha256": "c366640d97a2a0728d5a393f4eed1b258d8fed2c24ac649b7ee89dff38c73297"
+    },
+    {
+      "path": "scripts/maintenance/fix_evidence_remaining_issues.ps1",
+      "size": 5683,
+      "sha256": "56bb7f255e9d747efe4ea08483a6ba672eb8ae5b23a21aba9f598fcee61fb77a"
+    },
+    {
+      "path": "scripts/regression/run_p0_e2ee_regression.ps1",
+      "size": 1421,
+      "sha256": "18151b5445e73c76f83a967ef5fee9593a517164f135ad6bd21c80b433cd67be"
+    },
+    {
+      "path": "scripts/regression/run_p0_e2ee_regression.sh",
+      "size": 1085,
+      "sha256": "61746f571a2f0e106cec3d82c1438fb7351e2b53698fc2e202d8ecbfe6baab71"
+    },
+    {
+      "path": "scripts/regression/run_p1_e2ee_hardening.ps1",
+      "size": 1598,
+      "sha256": "2a7b7288e2d89ae91b15dce44c31edf38d74097fe018747f7ce532256fbcfe11"
+    },
+    {
+      "path": "scripts/regression/run_p1_e2ee_hardening.sh",
+      "size": 1539,
+      "sha256": "a8d8b8e2eb75b29cb3525b396ab275b325cd3496d56ce848978600d833a01b07"
+    },
+    {
+      "path": "scripts/regression/run_sprint2_checks.ps1",
+      "size": 1506,
+      "sha256": "59f83300d6f940e8b1c447771a504b4c89b7e836bc83c090056b1556a6f5bcea"
+    },
+    {
+      "path": "scripts/regression/run_sprint2_checks.sh",
+      "size": 1380,
+      "sha256": "d75d4503bb05a88f11021f988b3ff463f02ef38a4edff799099596e0d48bf325"
+    },
+    {
+      "path": "scripts/regression/test_phase5.ps1",
+      "size": 896,
+      "sha256": "ca5619d3811770f98f4286556c548a712070e26cbe3bfdcfa31ad8a2181eb0f5"
+    },
+    {
+      "path": "scripts/regression/test_phase5.sh",
+      "size": 818,
+      "sha256": "19e85224e574803e21828c940e06b5cb6717be19bbbb56208b9efa58d6f02d3a"
+    },
+    {
+      "path": "scripts/regression/test_phase6.ps1",
+      "size": 990,
+      "sha256": "83b414514a48aa6ad8f1de52ed7b838fec6419563322cedbe7320eee592c722d"
+    },
+    {
+      "path": "scripts/regression/test_phase6.sh",
+      "size": 912,
+      "sha256": "3a69539eefcef2d3d062a058398070169c27b9fabdfdbbd327b3f1ce294d8455"
+    },
+    {
+      "path": "scripts/regression/test_phase7.ps1",
+      "size": 1092,
+      "sha256": "4d1543e81d07d187a2c2eb3b4dcad6a80f0c7833c45731984a8b3ed5cf297fe1"
+    },
+    {
+      "path": "scripts/regression/test_phase7.sh",
+      "size": 1014,
+      "sha256": "d3948006cebc5406b5bb1fdbe7940dc49babde147bdfefaa53de99d2a06fe874"
+    },
+    {
+      "path": "scripts/regression/test_phase8.ps1",
+      "size": 1203,
+      "sha256": "b1e0c086487ee1c8c905cfabae2e7b996f0ca1fd9515f8c803b4b45e670482b8"
+    },
+    {
+      "path": "scripts/regression/test_phase8.sh",
+      "size": 1125,
+      "sha256": "14568ae54efad5b30d49a2d25c6f457ba17e039844cfe92a419be5bb7aa1ba5a"
+    },
+    {
+      "path": "scripts/regression/test_phase9.ps1",
+      "size": 1306,
+      "sha256": "594a01e848531ecdb5d787e999b144e8278a63c700b7c2f9f54ae30e98d16d02"
+    },
+    {
+      "path": "scripts/regression/test_phase9.sh",
+      "size": 1228,
+      "sha256": "1d0cf57daff3b2d77755b2aeee4af7c316df3c53ea459b0475cf019b463c7c4a"
+    },
+    {
+      "path": "src/backup/backup_envelope.rs",
+      "size": 21232,
+      "sha256": "d3223fb54bd71051827918de0159c883987cc278945652e3469504c849c72e38"
+    },
+    {
+      "path": "src/crypto/hybrid_aead.rs",
+      "size": 4438,
+      "sha256": "215b33dfb47267026211b660e633c4308359b603aa1f2e08bca213422601acdd"
+    },
+    {
+      "path": "src/crypto/kdf.rs",
+      "size": 1590,
+      "sha256": "6558a9d1a25a456f4e3b55bbdb5e7f7c84ff459d46a8abeb25f2d56bf74bc39e"
+    },
+    {
+      "path": "src/crypto/mldsa_identity.rs",
+      "size": 5212,
+      "sha256": "e71eb89664bd1186453e2f3b29b62d242d075dd7282f2a3d8f62266c2db3825c"
+    },
+    {
+      "path": "src/crypto/pq.rs",
+      "size": 5257,
+      "sha256": "74eb467702b871b975964716d7019f4f4416776356f9070fe73d56879fc9d04c"
+    },
+    {
+      "path": "src/group/room_group_policy.rs",
+      "size": 29368,
+      "sha256": "086e93b81f30477fe7f04120dd7759d6cfd3358a15459190f8986589d7f452ea"
+    },
+    {
+      "path": "src/group/room_key_distribution.rs",
+      "size": 18146,
+      "sha256": "464a123aaac5114cc02b58d362006eec5945d2a97c4a3651d523e47d7503d0b0"
+    },
+    {
+      "path": "src/group/room_session.rs",
+      "size": 59049,
+      "sha256": "75c15263b06400f09afeb662687ec25cd56a7eaaf0fe18cffee86b22e8e651f5"
+    },
+    {
+      "path": "src/identity/device_bundle.rs",
+      "size": 32989,
+      "sha256": "f998fb81026402cd913f426df88ef6ab341682faa98034fe56230f66fe9d9a1d"
+    },
+    {
+      "path": "src/identity/identity_verification.rs",
+      "size": 16032,
+      "sha256": "80c4b302ecba0c1fcd3fe42f6bb860b899b32c7656f41a542c2f359abe26c444"
+    },
+    {
+      "path": "src/identity/signed_pq_key.rs",
+      "size": 16719,
+      "sha256": "fa7cd50208dbda666893811cec847582269009f419b4411a85aba5b57bfb8983"
+    },
+    {
+      "path": "src/legacy/README.md",
+      "size": 415,
+      "sha256": "a81f6d338a33a95d4515396066e7e4259591db4f5ef22f270853ca426b01c03b"
+    },
+    {
+      "path": "src/legacy/pq_message_ratchet.rs",
+      "size": 7857,
+      "sha256": "858840e840d2a88b27c1df3efe3c46485e4e25f8d55735f0611621e9942b193b"
+    },
+    {
+      "path": "src/legacy/pq_ratchet_envelope.rs",
+      "size": 6907,
+      "sha256": "02135eecf31a2b7e668e86f38cbb0ee7cb397d5760721aaa9c7aa6b1c62d48c6"
+    },
+    {
+      "path": "src/legacy/sparse_pq_epoch_ratchet.rs",
+      "size": 13552,
+      "sha256": "fc7bee16ccad9175e0a9a35a60b0d632cec737d4ab0166eb2b0bcc9ac05861af"
+    },
+    {
+      "path": "src/lib.rs",
+      "size": 5496,
+      "sha256": "e873b10b5713417b167ba107adb0b407002fd61119fcaa3a9253696df7810e8a"
+    },
+    {
+      "path": "src/main.rs",
+      "size": 174,
+      "sha256": "06bbb135c7a2070d6be6ee3f15a0e9b55d5901e69a646b17440fe8cf2640beb4"
+    },
+    {
+      "path": "src/protocol/ec_pq_epoch_envelope.rs",
+      "size": 15963,
+      "sha256": "d0620982c2511f3d71ee1e42029c5aaea7d8a6a78b4af70aa1e0dcf55660b5bc"
+    },
+    {
+      "path": "src/protocol/hybrid_envelope.rs",
+      "size": 11587,
+      "sha256": "d69f011a6705467b0a694fdb9aa1fb6af79b878100f9f2f1a58994f6746c49e8"
+    },
+    {
+      "path": "src/protocol/protocol_encoding.rs",
+      "size": 6558,
+      "sha256": "d427abdecd6df3a822dab76cbb01da7bbae467b3e49070258e43395aa0e8e4fd"
+    },
+    {
+      "path": "src/protocol/protocol_frame.rs",
+      "size": 9736,
+      "sha256": "89d589bf736bafb9591b0f899dd490bae01e8b82b548d112ccdeafdb8157f66d"
+    },
+    {
+      "path": "src/ratchet/ec_message_ratchet.rs",
+      "size": 16836,
+      "sha256": "7c38fb657fa43531e20f925864fe40d6369a9277c453d3ef06f32515b0847621"
+    },
+    {
+      "path": "src/ratchet/ec_pq_epoch_ratchet.rs",
+      "size": 53260,
+      "sha256": "b51bb131e2e42db3b3849fa72beb8261171507faf4c8181df46dcba34f830bef"
+    },
+    {
+      "path": "src/ratchet/general_sparse_pq.rs",
+      "size": 48181,
+      "sha256": "9b968bcba16bd361a4fe8756f9d84f749c2a6428623a333c43d7680464917eea"
+    },
+    {
+      "path": "src/ratchet/pq_epoch_transport.rs",
+      "size": 30393,
+      "sha256": "0f728cd9d6638ad3c1fa2855da7525559299fda9d08cc05006d6d78cc70e4782"
+    },
+    {
+      "path": "src/runtime/e2ee_policy.rs",
+      "size": 6259,
+      "sha256": "bba1102a600c1155ffa481e70bc1dcdeddfd96d739171b22f04d4bac765f071d"
+    },
+    {
+      "path": "src/runtime/e2ee_security_event.rs",
+      "size": 5548,
+      "sha256": "dd833bc9ba40a0b8b7b650d4fe9bb38961042439aa187bf0050361077f9149e8"
+    },
+    {
+      "path": "src/runtime/production.rs",
+      "size": 34046,
+      "sha256": "d29da8ce6c794514fd71550ee9659fe32e21fe7d9745533981e2c6157035565f"
+    },
+    {
+      "path": "src/runtime/types.rs",
+      "size": 342,
+      "sha256": "e0d51b54b7fbd8b536b846f89afb9ea5bae5d9f6e13c6ef343274fa9d5af6cd3"
+    },
+    {
+      "path": "src/session/hybrid_olm_mlkem.rs",
+      "size": 22920,
+      "sha256": "112f5a798d8023078e7a2bb354e5f7363018a12526cb1c906df2b8394b2333f6"
+    },
+    {
+      "path": "src/state/anti_rollback.rs",
+      "size": 17594,
+      "sha256": "6082c1c0ed8c72886e34aea74eecb1b83c4596ac4fda911856d992c10333266f"
+    },
+    {
+      "path": "src/state/e2ee_rollback_store.rs",
+      "size": 14058,
+      "sha256": "511efce46657decbef178125c31a353d4a497a2516a2a6c078156deed89aa1b3"
+    },
+    {
+      "path": "src/state/e2ee_secret_store.rs",
+      "size": 18574,
+      "sha256": "5b40739b540c8d64021b2b380ff2bccc46f6daed38c99fcaabc98fac8a35ac5e"
+    },
+    {
+      "path": "src/state/e2ee_state_envelope.rs",
+      "size": 9457,
+      "sha256": "cbc8ab2f69068d2cff4c64ab2cf7464bd0c4d46f40df6ab47e64a8a78dbe4d37"
+    },
+    {
+      "path": "src/state/e2ee_state_transaction.rs",
+      "size": 35619,
+      "sha256": "bf4b5936bfedf8a3ac3eff3b3d848f2f06d4a7579b04e4f87f167e54a372706f"
+    },
+    {
+      "path": "src/state/replay_protection.rs",
+      "size": 39711,
+      "sha256": "5b277316e10cab67f7b69f5bad4b72c99a26deb68401c397cd2bf9511ab6b1e9"
+    },
+    {
+      "path": "src/test_support/current_behavior_vector_tests.rs",
+      "size": 10889,
+      "sha256": "dcbbd5b909b1883fb67abbffa2a1ec88f9d3ac4b4ced76d12df93bab883f7c63"
+    },
+    {
+      "path": "src/test_support/public_key_directory.rs",
+      "size": 10856,
+      "sha256": "abec9524fe471bb3ca4971ef709d33fbfea1598de843e1799d2f38a66b034b79"
+    },
+    {
+      "path": "src/test_support/test_file_key_store.rs",
+      "size": 19701,
+      "sha256": "2b751bc5bc9f32580efed7b014ddc1564b5414ca2e606578d196d425bdb93ac9"
+    },
+    {
+      "path": "src/trust/trust_manager.rs",
+      "size": 3933,
+      "sha256": "ebd2a0e001f17371edeb36bd94aaf97819136788e37ebfbfa410d93ef4dc5e75"
+    },
+    {
+      "path": "src/trust/trust_store.rs",
+      "size": 38404,
+      "sha256": "cdf8a914a423b99a3f3dca0f25b974aabd1764561aa7f259590212ae5560a38b"
+    },
+    {
+      "path": "src/trust/verified_room_state.rs",
+      "size": 32809,
+      "sha256": "63f9ed4fc133c012adae8eb5100bba5089584969c583ff8ce1750da1eb31605c"
+    },
+    {
+      "path": "stateful-fuzz/Cargo.toml",
+      "size": 396,
+      "sha256": "c08b4dfd446d41c31ca827ccf4770ed70b5da9a3750ca48c3b4d6c042382fe11"
+    },
+    {
+      "path": "stateful-fuzz/fuzz_targets/ec_pq_epoch_trace_fuzz.rs",
+      "size": 8413,
+      "sha256": "1b08fb354603fbcc743f64d6af25ae229745af75666dc996748f09579f898ea1"
+    },
+    {
+      "path": "tests/common/e2ee_test_world.rs",
+      "size": 28133,
+      "sha256": "cb56e9340723025552450dfb0a5aff0f5c3411ccf3849bff5dcd870ce6e1f478"
+    },
+    {
+      "path": "tests/common/mod.rs",
+      "size": 67,
+      "sha256": "fa39b6d39b159713bcd23563a1676b280adf708e2628c29f52f0a8771a86bb6f"
+    },
+    {
+      "path": "tests/e2ee_alice_bob_full_adversarial_system_flow.rs",
+      "size": 24124,
+      "sha256": "4b464bf28e09e94adfb598371110c806ac155d79b58d5ea2881d80a48a93bba1"
+    },
+    {
+      "path": "tests/e2ee_alice_bob_full_system_flow.rs",
+      "size": 21175,
+      "sha256": "ab798e6e773839bf3af329ee2c0839964a1e3ef7baaeb5e992ccb887492b88e2"
+    },
+    {
+      "path": "tests/e2ee_assurance_fault_injection.rs",
+      "size": 1504,
+      "sha256": "a9e0037216d8bad39641a9d037cb0396ea5d81312ccbe6dae727ec2a0cdac6e4"
+    },
+    {
+      "path": "tests/e2ee_assurance_stateful_trace.rs",
+      "size": 8902,
+      "sha256": "fbfc607b2378116efb39fd24542b4386fc7d6ae3f8f3f24262d0a02bc313110b"
+    },
+    {
+      "path": "tests/e2ee_group_core_upgrade_flow.rs",
+      "size": 9364,
+      "sha256": "91fb4bcc3226b4ba7df2e3da95958acd2a8e73fae39cfa6ef231d681ed285192"
+    },
+    {
+      "path": "tests/e2ee_group_multi_user_multi_device_adversarial_flow.rs",
+      "size": 21032,
+      "sha256": "b3eae462d9c0f3f4411d14d3aea975c0f14902d9a8c1cd22e33e5712bb1aa6bc"
+    },
+    {
+      "path": "tests/e2ee_p0_anti_rollback_marker.rs",
+      "size": 6454,
+      "sha256": "b2cb7723333f3e3cfce113a45ad9c3e934c5ed817e9e6090d740a0e7d3a70611"
+    },
+    {
+      "path": "tests/e2ee_p0_common_smoke.rs",
+      "size": 209,
+      "sha256": "5ccb0bea208efeb3788ee57719aa05d45ab9d004c27050903bd5a132d5f877bf"
+    },
+    {
+      "path": "tests/e2ee_p0_concurrency_race.rs",
+      "size": 5748,
+      "sha256": "b5edc2ccc0ac967bbbd4d6c2d73b643afad03a43fc1606cf0d0bbc66610bd04e"
+    },
+    {
+      "path": "tests/e2ee_p0_cross_context_replay.rs",
+      "size": 7426,
+      "sha256": "9d8276815c09414dcb00a7a75dfb8aabf139da92e5a9b8f07db15f685b668364"
+    },
+    {
+      "path": "tests/e2ee_p0_handshake_downgrade.rs",
+      "size": 7666,
+      "sha256": "d34fd7ae7ed9f8e64d7b4430b903a6554e1499c06ebde5b0e83d1f4206945eda"
+    },
+    {
+      "path": "tests/e2ee_p0_multi_device_rotation.rs",
+      "size": 9622,
+      "sha256": "a2665a7fc35848b2982a37fd9b43cfe03e9f17b495147e57a3fddc346a2f74ea"
+    },
+    {
+      "path": "tests/e2ee_p0_parser_negative_vectors.rs",
+      "size": 8601,
+      "sha256": "33349ac601e74477f044d73134bb3060f62fd0639236438733e6e6ec6a90bd37"
+    },
+    {
+      "path": "tests/e2ee_p0_room_epoch_policy.rs",
+      "size": 6386,
+      "sha256": "5b64859f443497bd3c4c02f04a79bbcef35b2576977f3aac859e79022caae656"
+    },
+    {
+      "path": "tests/e2ee_p0_room_key_policy.rs",
+      "size": 9425,
+      "sha256": "5ee3c1a8b61bb1859e52552cc4cdc7f00550bb92fa5dae26e407af94c8299691"
+    },
+    {
+      "path": "tests/e2ee_p0_storage_rollback.rs",
+      "size": 10612,
+      "sha256": "643a616decdcacca156f99b4140657b8855f41d9acb5cfe81e150a589706de61"
+    },
+    {
+      "path": "tests/e2ee_p0_verified_room_membership.rs",
+      "size": 6134,
+      "sha256": "a2da6b149377d2b8f7888ddd747b280b20149c4416cec1ef8e0be415c75f03c9"
+    },
+    {
+      "path": "tests/e2ee_p0_verified_room_state_production_wrappers.rs",
+      "size": 4691,
+      "sha256": "3fbc997e3dd4d787a53fc852cff79e630fb81fe9da4b76c5ee91382e3bc7a54a"
+    },
+    {
+      "path": "tests/e2ee_p1_backup_export_recovery.rs",
+      "size": 5624,
+      "sha256": "2009c9255b70dfe585d992c9ce5393660a8213076f0fddec335d2176005a9e17"
+    },
+    {
+      "path": "tests/e2ee_p1_identity_evidence_kt_cross_signing.rs",
+      "size": 9041,
+      "sha256": "0750f71956c0ae35cd46aaa9151bb51a2d32114ab475446ddee49ac4aaa3347d"
+    },
+    {
+      "path": "tests/e2ee_p1_release_audit_gate.rs",
+      "size": 4725,
+      "sha256": "e045f7e40fbcd7356845f6c8f9a6e7f64f24f1ee0f4e09545078c303f3848f03"
+    },
+    {
+      "path": "tests/e2ee_p1_rollback_protected_state_store.rs",
+      "size": 7534,
+      "sha256": "8ffb364b08cd91b7d8780fea64739727495747cf785a61052a111de59942d31d"
+    },
+    {
+      "path": "tests/e2ee_p1_secret_store_redaction_contract.rs",
+      "size": 4148,
+      "sha256": "5af1385e852ff9905a594f588f0b474589dc2611470876655cfdebcb3914334a"
+    },
+    {
+      "path": "tests/e2ee_p2_backup_restore_negative_vectors.rs",
+      "size": 13108,
+      "sha256": "f29db40c7597dd31f2d382000679b2ea12a2d85db45f9c886b15304684085c19"
+    },
+    {
+      "path": "tests/e2ee_p2_envelope_negative_vectors.rs",
+      "size": 18855,
+      "sha256": "b7dd370d0d04b0afdaeb66b97cdd864261312c47a8c5d72f207a41f2d9c4c80f"
+    },
+    {
+      "path": "tests/e2ee_p2_fuzz_target_registry.rs",
+      "size": 1717,
+      "sha256": "affda4d1514f3f26eca5d5af41bfa4d2c08ca5e504875780f7d0c3d9b5cf58a0"
+    },
+    {
+      "path": "tests/e2ee_p2_handshake_identity_negative_vectors.rs",
+      "size": 10371,
+      "sha256": "e1e216f11bb9808a8b05b6d55e3a641b46100a1a810a12cfd3b9048646b02664"
+    },
+    {
+      "path": "tests/e2ee_p2_identity_device_lifecycle_negative_vectors.rs",
+      "size": 12473,
+      "sha256": "b7c6e78691ef620c8dee78f2edb25fa2a366057b7db275f6793ad624fb0d40aa"
+    },
+    {
+      "path": "tests/e2ee_p2_production_api_surface.rs",
+      "size": 2905,
+      "sha256": "c825fd794c7b0fe59977622ba871381f94adecdcb8b87b28b1bba7604d9657c8"
+    },
+    {
+      "path": "tests/e2ee_p2_rollback_state_digest_binding.rs",
+      "size": 4137,
+      "sha256": "331afccf0c5d7b550ee6c4dafd585c16f0c2d8d4d87a498c8048f225ae874037"
+    },
+    {
+      "path": "tests/e2ee_p2_room_group_policy_negative_vectors.rs",
+      "size": 14616,
+      "sha256": "01a205598db1dd0224c10b5ce8f8e97833829683eb79fe88cf13a6ddc022e2b5"
+    },
+    {
+      "path": "tests/e2ee_p2_secret_store_contract_negative_vectors.rs",
+      "size": 13104,
+      "sha256": "578015a95e6bd266fc9028050ce51e56e4036336d91c11c7a3928ccda2aed52c"
+    },
+    {
+      "path": "tests/e2ee_p2_transactional_decrypt_contract.rs",
+      "size": 4518,
+      "sha256": "e5ccadb6c2d44abfeb87b882c8f429a4cca33d29921b6addd83a8354c6233e67"
+    },
+    {
+      "path": "tests/e2ee_p2_verified_room_state_invariants.rs",
+      "size": 6524,
+      "sha256": "99794bc5f3e452a97b7086b235b71d4f40d7bfa3c00234bc9527624fc247d8ab"
+    },
+    {
+      "path": "tests/e2ee_p3_security_event_redaction.rs",
+      "size": 1510,
+      "sha256": "d9aa229c2d4d1f03264de147cd81065dddb24f0dd49d9ba63af92f34c7e4a5c4"
+    },
+    {
+      "path": "tests/e2ee_p3_versioned_state_envelope.rs",
+      "size": 3690,
+      "sha256": "7514ae0aeb10b8c2261c0084c880982c0c2ec2edc895a3b67ec307a959828db4"
+    },
+    {
+      "path": "tests/e2ee_sprint1_crossed_send.rs",
+      "size": 1867,
+      "sha256": "edd9af95ad881cccfacf7fc1918122f583ef4d4a94c1d95720faf75a177ffb27"
+    },
+    {
+      "path": "tests/e2ee_sprint2_hkdf_combiner.rs",
+      "size": 1799,
+      "sha256": "9d47e301a1d29bf91a20c32a3f134abb21276164064e5bf902d4a9eeb67b1313"
+    },
+    {
+      "path": "tests/e2ee_sprint3_atomic_persistence_scalable_replay.rs",
+      "size": 9358,
+      "sha256": "a52940000636c6bd1b6a3ecd1a4d20c67f23519d2242199e59a22961eb856e24"
+    },
+    {
+      "path": "tests/e2ee_sprint4_pq_epoch_transport_key_lifecycle.rs",
+      "size": 6749,
+      "sha256": "ba592f500fe6e2137cb4148407767e54b42ab3f32b153dea55c06e3780e5b891"
+    },
+    {
+      "path": "tests/generated_01_protocol_encoding_boundaries.rs",
+      "size": 5474,
+      "sha256": "feea78a83da88fca6a00c6cad04b1d25fc0c28435c55f3224c7b4c09f005cdc3"
+    },
+    {
+      "path": "tests/generated_02_room_session_transaction_store.rs",
+      "size": 5457,
+      "sha256": "c65505572f8b013eff821ce793bd27fb2d88c85946e3e1552954f57fb9ca41cf"
+    },
+    {
+      "path": "tests/generated_03_identity_room_policy_matrix.rs",
+      "size": 8844,
+      "sha256": "8f8773329b0f7b450d11be3a27e6f50fcf18cc67c97c9ae858b571199fee9e94"
+    },
+    {
+      "path": "tests/generated_04_backup_secret_store_contract.rs",
+      "size": 6280,
+      "sha256": "111bd77104a1f0ee696e64ab441a0bb2c129ad91828eacd1df58b1e384d015cb"
+    },
+    {
+      "path": "tests/generated_05_strict_production_gates.rs",
+      "size": 2762,
+      "sha256": "5b7f334bc338bc949c67fe34ebd8d854a678e066236d44ff7a5053ff5c01d3eb"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/README_generated_tests_vi.md",
+      "size": 3280,
+      "sha256": "379fcc0857a1e8b9481905cc7f4244534a474dafa76d3c5e5fedda16a8eaec1b"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/scripts/run_generated_tests.ps1",
+      "size": 660,
+      "sha256": "bd486e6f141318ae5ac495d642e2c04b6f8d0a96f291810820dae3194ee1f7e4"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/scripts/run_generated_tests.sh",
+      "size": 648,
+      "sha256": "968380762649ab150a1d536539de5c796a8745d2a0f35c4d2cef4b21b28b1010"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/e2ee_alice_bob_full_system_flow.rs",
+      "size": 46898,
+      "sha256": "8caf46b100cb7f1cf4ba26c03cb1fb05710ffe3482971492210561ec871537c5"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/generated_01_protocol_encoding_boundaries.rs",
+      "size": 5385,
+      "sha256": "7eedf8d20c1284773ed69a159ce94085a0a23c246c96422612d17c983d13e9b3"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/generated_02_room_session_transaction_store.rs",
+      "size": 5333,
+      "sha256": "68603d22a4a535917b33656570a5edbc1a6071a6d270293918066445e200479f"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/generated_03_identity_room_policy_matrix.rs",
+      "size": 8904,
+      "sha256": "2a3143b4786493c2f29bb4a2daa82badd9e7813976a4a60406853da696a0f383"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/generated_04_backup_secret_store_contract.rs",
+      "size": 6127,
+      "sha256": "cb88f95e4e3e3ae6ef86a3ec283cbfd7f8f7f5822dc8095c96816e114ef90c9c"
+    },
+    {
+      "path": "tests/generated_e2ee_test_suite/tests/generated_05_strict_production_gates.rs",
+      "size": 2762,
+      "sha256": "5b7f334bc338bc949c67fe34ebd8d854a678e066236d44ff7a5053ff5c01d3eb"
+    },
+    {
+      "path": "tests/phase10_release_hygiene_audit_prep.rs",
+      "size": 4274,
+      "sha256": "680a619b559b1b68a6fb5c1fa240b6535b343c538177d8962db6974b23110510"
+    },
+    {
+      "path": "tests/phase11_audit_package.rs",
+      "size": 5699,
+      "sha256": "323112ef96e38327fe4dd452a3081ebe413e8aca86f03abf58d4c3102595008e"
+    },
+    {
+      "path": "tests/phase1_production_lock.rs",
+      "size": 2192,
+      "sha256": "86b80497262dc1dac81edee9561661107043bc38574e1721bcda66b4991ef322"
+    },
+    {
+      "path": "tests/phase2_safe_api_surface.rs",
+      "size": 851,
+      "sha256": "5667f5d2052130edef419c1ec605c3a998b6605790219b35f03e343c3a616343"
+    },
+    {
+      "path": "tests/phase3_replay_ratchet_persistence.rs",
+      "size": 3789,
+      "sha256": "3642d1d35e8c338da7b52472311d4f2e06d6d8e3d54948455985277a48ce9fbd"
+    },
+    {
+      "path": "tests/phase4_e2ee_secret_state_contract.rs",
+      "size": 3644,
+      "sha256": "2602f190ee0722154a53fcca9782de282884f4ac3131d50fdd7622c27e819edf"
+    },
+    {
+      "path": "tests/phase5_identity_trust_device_state.rs",
+      "size": 9223,
+      "sha256": "800f5198ed053faae55a1068e03828390205720fc3574c643f47ce17259a7c16"
+    },
+    {
+      "path": "tests/phase6_room_group_key_hardening.rs",
+      "size": 11410,
+      "sha256": "037ed536e04b4bb1f68169f2aaf70d8989c604e94caab345db4c32947364c54d"
+    },
+    {
+      "path": "tests/phase7_parser_envelope_negative_vectors.rs",
+      "size": 14230,
+      "sha256": "f0d5f3aaf7d79dd13a245f80fc77ff8cfe680215ab9e7e0fe70c4745700cef60"
+    },
+    {
+      "path": "tests/phase8_key_transparency_cross_signing_interface.rs",
+      "size": 11416,
+      "sha256": "da735eaad3a91e0d7741d0dde9b17974dc1007ca07b5bb0d3a2225d3f73fa805"
+    },
+    {
+      "path": "tests/phase9_backup_export_encryption_envelope.rs",
+      "size": 6587,
+      "sha256": "5b9b1c89ac0e48cf0ab44e1f8cd6fa5111595573f17418281687bc17b59336ad"
+    },
+    {
+      "path": "tests/post_quantum_negative_vectors.rs",
+      "size": 31335,
+      "sha256": "8fac03fadf6c23ec5eaa03f74e5ee83fce24fe60041505002b28cd42369caaa8"
+    },
+    {
+      "path": "tests/post_quantum_production_hardening.rs",
+      "size": 39696,
+      "sha256": "23e7e23f0c8c2af18eafaa972a7ec72a0fd536ca6c274f1c8bf621cb2062e1c0"
+    },
+    {
+      "path": "tests/post_quantum_vectors.rs",
+      "size": 22076,
+      "sha256": "ed4614774cba93f5169476e8866fd24e76add7bc07d2713cffb3e6694461b525"
+    },
+    {
+      "path": "tests/protocol_canonical_compat.rs",
+      "size": 9619,
+      "sha256": "f87c0ff9c394011f504ce7c2ce50c81edf329cee9b85e33d7cf3a3f5717b901f"
+    },
+    {
+      "path": "tests/protocol_frame_negative.rs",
+      "size": 2747,
+      "sha256": "ea64677c859776e69a550cf2f444cb181712b667c1b2d1fbba813aaa49c2311c"
+    },
+    {
+      "path": "tests/protocol_test_vectors.rs",
+      "size": 4755,
+      "sha256": "16180a639bdb9b501ed1dcf040516476219d96847f8c0cbf2ed868c99d83b1b1"
+    },
+    {
+      "path": "tests/test_vectors/canonical/frame_v2_device_bundle_payload_stub.json",
+      "size": 1469,
+      "sha256": "1751f0aa9e282192a636a26c9baf023927857d82e43f4e883f3dfa6c8b076af0"
+    },
+    {
+      "path": "tests/test_vectors/canonical/frame_v2_hybrid_envelope.json",
+      "size": 1688,
+      "sha256": "9f5243e002c929c9a0012e55e29714c9271bc53d415241012e7e99bc0b0d3a1b"
+    },
+    {
+      "path": "tests/test_vectors/current/README.md",
+      "size": 1690,
+      "sha256": "b2d9754cb3e8bf204ef1f19bb5ee19a99be3e0d2c84a637fa025ca9222740ffb"
+    },
+    {
+      "path": "tests/test_vectors/current/device_bundle_payload_v2_wire_only.json",
+      "size": 2104,
+      "sha256": "fa99a139488290314629b4bbfb32c29f5a8aea2bcc509a3a1ddfb5dfc56d82ce"
+    },
+    {
+      "path": "tests/test_vectors/current/ec_pq_epoch_envelope_v1.json",
+      "size": 2427,
+      "sha256": "d2299da225ce1710839087dc8b6816d1c5c8e4d56bce08230681e37c19c5581e"
+    },
+    {
+      "path": "tests/test_vectors/current/ec_pq_epoch_envelope_v2.json",
+      "size": 2311,
+      "sha256": "237126ef067ed5de321e2ae78b900b5b6166e3db09dc2f70e6571a3c23a28b77"
+    },
+    {
+      "path": "tests/test_vectors/current/ec_pq_epoch_ratchet_kdf_aad_current.json",
+      "size": 2831,
+      "sha256": "cfbedb53d58cee5d31975d41f16dac8b46780ac9d1f527c130956b8f2a55b4b3"
+    },
+    {
+      "path": "tests/test_vectors/current/hybrid_aead_aad_v1.json",
+      "size": 560,
+      "sha256": "f05a279a38dc42cf7db0b54f47d53586c51219ca2ae7e0682750c8ae8cf26c64"
+    },
+    {
+      "path": "tests/test_vectors/current/hybrid_envelope_v1.json",
+      "size": 1840,
+      "sha256": "9b7f9d17f3b5ef877e04e23dca0fd7df09b34b5c493dabbabc8c285e33933f61"
+    },
+    {
+      "path": "tests/test_vectors/current/replay_keys_current.json",
+      "size": 1120,
+      "sha256": "712bd12ae9041860d2e0bb48e0441ea6f57f1b38b4305d2b549b8e68a7a93c83"
+    },
+    {
+      "path": "tests/test_vectors/current/room_inbound_session_store_v1_empty.json",
+      "size": 2248,
+      "sha256": "43428c5ae2294f8c2c5004e8ce5fc9a87652f627b4e08a5e2aa496757dd2114d"
+    },
+    {
+      "path": "tests/test_vectors/current/room_kdf_aad_current.json",
+      "size": 1708,
+      "sha256": "60670a2d4a97c7fecfd1ecd9d8fdb5c8ecdf30dd190c573ff7ffe392a2b3d241"
+    },
+    {
+      "path": "tests/test_vectors/current/room_key_payload_legacy.json",
+      "size": 1778,
+      "sha256": "5f5b95c182c61ee1db5cffc51e93831aebdad107c1a62b90a76233b92de71443"
+    },
+    {
+      "path": "tests/test_vectors/current/signed_pq_key_payload_v2_wire_only.json",
+      "size": 1603,
+      "sha256": "7491799a19dfde1ced269f0f5eb35e11b54a7851eb601dee752ca81d38cd491d"
+    }
+  ]
+}

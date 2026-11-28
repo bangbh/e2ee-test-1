@@ -1,0 +1,810 @@
+COMMAND: cargo test --no-default-features --features production --tests
+TIMESTAMP: 2026-06-20T23:17:13.8714920+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 193 tests
+test backup_envelope::tests::recovery_key_debug_is_redacted ... ok
+test backup_envelope::tests::backup_rejects_record_from_wrong_owner ... ok
+test current_behavior_vector_tests::tests::vector_general_sparse_triple_envelope_negative_cases_reject ... ok
+test current_behavior_vector_tests::tests::vector_general_sparse_triple_envelope_with_pq_update ... ok
+test current_behavior_vector_tests::tests::vector_general_sparse_triple_envelope_without_pq_update ... ok
+test current_behavior_vector_tests::tests::vector_hybrid_aead_build_aad_current_raw_concat ... ok
+test current_behavior_vector_tests::tests::vector_hybrid_envelope_v1_mlkem768_accepts_exact_bytes ... ok
+test current_behavior_vector_tests::tests::vector_hybrid_envelope_v1_negative_cases_reject ... ok
+test current_behavior_vector_tests::tests::vector_hybrid_envelope_v1_unsupported_algorithm_id_rejects ... ok
+test current_behavior_vector_tests::tests::vector_kdf_encode_info_current_lp_fields ... ok
+test current_behavior_vector_tests::tests::vector_room_key_payload_legacy_accepts_exact_bytes ... ok
+test current_behavior_vector_tests::tests::vector_room_key_payload_legacy_negative_cases_reject ... ok
+test current_behavior_vector_tests::tests::vector_room_inbound_session_store_empty_accepts_exact_bytes ... ok
+test backup_envelope::tests::wrong_expected_context_is_rejected ... ok
+test backup_envelope::tests::tampered_ciphertext_is_rejected ... ok
+test backup_envelope::tests::wrong_recovery_key_is_rejected ... ok
+test backup_envelope::tests::backup_roundtrip_restores_records ... ok
+test device_bundle::tests::device_public_bundle_from_bytes_rejects_legacy_payload ... ok
+test device_bundle::tests::canonical_parser_rejects_legacy_payload ... ok
+test device_bundle::tests::device_public_bundle_canonical_frame_roundtrip ... ok
+test device_bundle::tests::bundle_verify_expected_rejects_wrong_user_id ... ok
+test device_bundle::tests::bundle_verify_expected_rejects_wrong_device_id ... ok
+test device_bundle::tests::device_public_bundle_canonical_frame_has_expected_header ... ok
+test device_bundle::tests::device_public_bundle_from_canonical_or_legacy_accepts_canonical ... ok
+test device_bundle::tests::device_public_bundle_roundtrip_legacy_payload ... ok
+test device_bundle::tests::explicit_legacy_parser_rejects_canonical_frame ... ok
+test device_bundle::tests::device_public_bundle_from_bytes_accepts_canonical_frame ... ok
+test device_bundle::tests::production_policy_rejects_legacy_device_bundle_from_public_key_directory ... ok
+test device_bundle::tests::device_public_bundle_from_canonical_or_legacy_accepts_legacy ... ok
+test device_bundle::tests::production_policy_rejects_wrong_identity_even_with_canonical_bundle ... ok
+test device_bundle::tests::fake_key_server_accepts_legacy_and_canonical_bundles ... ok
+test device_bundle::tests::reject_bad_version ... ok
+test e2ee_policy::tests::legacy_migration_policy_allows_legacy_input ... ok
+test e2ee_policy::tests::legacy_migration_policy_allows_non_pq_room_key_transport ... ok
+test e2ee_policy::tests::production_policy_accepts_available_pq_prekey ... ok
+test e2ee_policy::tests::production_policy_rejects_identity_change ... ok
+test e2ee_policy::tests::production_policy_accepts_canonical_prefix ... ok
+test e2ee_policy::tests::production_policy_rejects_missing_pq_prekey ... ok
+test e2ee_policy::tests::production_policy_rejects_legacy_input ... ok
+test e2ee_policy::tests::production_policy_rejects_non_pq_room_key_transport ... ok
+test e2ee_secret_store::tests::aad_is_bound_to_record_type_user_device_and_record ... ok
+test e2ee_secret_store::tests::phase4_typed_aad_is_bound_to_version ... ok
+test e2ee_secret_store::tests::storage_key_is_sanitized ... ok
+test e2ee_secret_store::tests::secret_bytes_debug_is_redacted ... ok
+test e2ee_secret_store::tests::secret_record_debug_is_redacted ... ok
+test e2ee_secret_store::tests::test_support_store_rejects_aad_mismatch ... ok
+test e2ee_secret_store::tests::test_support_store_roundtrip_passes ... ok
+test e2ee_secret_store::tests::typed_record_roundtrip_uses_canonical_namespace_key_and_aad ... ok
+test general_sparse_pq::tests::prepared_send_does_not_mutate_state_until_commit ... ok
+test general_sparse_pq::tests::debug_output_redacts_message_and_chain_keys ... ok
+test device_bundle::tests::device_public_bundle_verifies_after_canonical_roundtrip ... ok
+test general_sparse_triple::tests::decrypt_result_debug_redacts_plaintext ... ok
+test general_sparse_triple::tests::production_policy_accepts_canonical_triple_envelope ... ok
+test general_sparse_triple::tests::production_policy_rejects_legacy_triple_envelope ... ok
+test general_sparse_pq::tests::stale_prepared_send_step_is_rejected ... ok
+test general_sparse_pq::tests::stale_receive_step_is_rejected ... ok
+test general_sparse_triple_envelope::tests::canonical_parser_rejects_legacy_payload ... ok
+test general_sparse_triple_envelope::tests::explicit_legacy_parser_rejects_canonical_frame ... ok
+test general_sparse_triple::tests::test_support_policy_accepts_legacy_triple_envelope ... ok
+test device_bundle::tests::self_consistency_verification_is_not_enough_for_downloaded_bundles ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_canonical_frame_has_expected_header ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_canonical_frame_roundtrip_with_pq_update ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_canonical_frame_hex_is_stable ... ok
+test general_sparse_triple::tests::state_debug_redacts_inner_ratchets ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_from_bytes_accepts_canonical_frame ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_canonical_frame_roundtrip_without_pq_update ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_from_bytes_rejects_legacy_payload ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_roundtrip_legacy_with_pq_update ... ok
+test general_sparse_pq::tests::prepared_receive_does_not_mutate_state_until_commit ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_envelope_roundtrip_legacy_without_pq_update ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_from_canonical_or_legacy_accepts_canonical ... ok
+test general_sparse_triple_envelope::tests::reject_bad_pq_update_flag ... ok
+test general_sparse_triple_envelope::tests::general_sparse_triple_from_canonical_or_legacy_accepts_legacy ... ok
+test general_sparse_triple_envelope::tests::reject_bad_version ... ok
+test hybrid_aead::tests::hybrid_aead_rejects_wrong_key ... ok
+test hybrid_aead::tests::hybrid_aead_rejects_tampered_ciphertext ... ok
+test hybrid_aead::tests::hybrid_aead_rejects_wrong_aad ... ok
+test hybrid_aead::tests::hybrid_aead_roundtrip_succeeds ... ok
+test hybrid_envelope::tests::canonical_parser_rejects_legacy_payload ... ok
+test hybrid_envelope::tests::envelope_roundtrip_mlkem768_legacy_payload ... ok
+test hybrid_envelope::tests::explicit_legacy_parser_rejects_canonical_frame ... ok
+test hybrid_envelope::tests::hybrid_envelope_canonical_frame_has_expected_header ... ok
+test hybrid_envelope::tests::hybrid_envelope_canonical_frame_hex_is_stable ... ok
+test hybrid_envelope::tests::hybrid_envelope_canonical_frame_roundtrip ... ok
+test hybrid_envelope::tests::hybrid_envelope_from_bytes_accepts_canonical_frame ... ok
+test hybrid_envelope::tests::hybrid_envelope_from_bytes_rejects_legacy_payload ... ok
+test hybrid_envelope::tests::hybrid_envelope_from_canonical_or_legacy_accepts_canonical ... ok
+test hybrid_envelope::tests::hybrid_envelope_from_canonical_or_legacy_accepts_legacy ... ok
+test hybrid_envelope::tests::reject_bad_algorithm ... ok
+test hybrid_envelope::tests::reject_bad_version ... ok
+test hybrid_envelope::tests::reject_short_envelope ... ok
+test device_bundle::tests::production_policy_accepts_canonical_device_bundle_from_public_key_directory ... ok
+test hybrid_olm_pqxdh::tests::outbound_setup_for_rejects_wrong_initiator_identity ... ok
+test device_bundle::tests::verified_download_rejects_bundle_stored_under_wrong_key ... ok
+test device_bundle::tests::test_support_policy_accepts_legacy_device_bundle_from_public_key_directory ... ok
+test hybrid_olm_pqxdh::tests::seal_initial_payload_outputs_canonical_hybrid_envelope ... ok
+test kdf::tests::encode_info_matches_current_lp_encoding ... ok
+test kdf::tests::session_salt_is_sha256_of_session_id_utf8 ... ok
+test mldsa_identity::tests::debug_does_not_leak_secret_key_bytes ... ok
+test mldsa_identity::tests::invalid_public_key_is_rejected ... ok
+test mldsa_identity::tests::mldsa_identity_from_bytes_roundtrip_passes ... ok
+test mldsa_identity::tests::mldsa_identity_sign_and_verify_passes ... ok
+test mldsa_identity::tests::mldsa_identity_verify_rejects_modified_message ... ok
+test hybrid_olm_pqxdh::tests::outbound_setup_for_rejects_wrong_responder_identity ... ok
+test pq::tests::debug_redacts_secret_key ... ok
+test pq::tests::invalid_ciphertext_is_rejected ... ok
+test pq::tests::encapsulate_and_decapsulate_derive_same_shared_secret ... ok
+test pq::tests::keypair_from_bytes_roundtrip_passes ... ok
+test protocol_encoding::tests::append_and_read_bytes_use_current_u32le_length_prefix ... ok
+test protocol_encoding::tests::append_and_read_u16_le ... ok
+test protocol_encoding::tests::append_and_read_string_use_utf8_lp_bytes ... ok
+test protocol_encoding::tests::encode_info_is_lp_concat ... ok
+test protocol_encoding::tests::reject_trailing_bytes ... ok
+test protocol_frame::tests::canonical_frame_roundtrip_v1_hybrid_envelope ... ok
+test protocol_encoding::tests::remaining_bytes_returns_unread_suffix ... ok
+test protocol_frame::tests::reject_nonzero_reserved_field ... ok
+test protocol_frame::tests::reject_bad_magic ... ok
+test protocol_frame::tests::canonical_frame_roundtrip_v2_device_public_bundle ... ok
+test protocol_frame::tests::reject_unknown_protocol_version ... ok
+test protocol_frame::tests::reject_unknown_cipher_suite ... ok
+test protocol_frame::tests::reject_unknown_frame_type ... ok
+test public_key_directory::tests::production_policy_rejects_legacy_device_bundle ... ok
+test public_key_directory::tests::production_policy_rejects_wrong_identity_even_with_canonical_bundle ... ok
+test hybrid_olm_pqxdh::tests::legacy_outbound_setup_wrapper_still_works ... ok
+test hybrid_olm_pqxdh::tests::outbound_setup_for_accepts_correct_expected_identities ... ok
+test public_key_directory::tests::production_policy_accepts_canonical_device_bundle ... ok
+test public_key_directory::tests::legacy_migration_policy_accepts_legacy_device_bundle ... ok
+test hybrid_olm_pqxdh::tests::seal_initial_payload_for_rejects_wrong_responder_identity ... ok
+test hybrid_olm_pqxdh::tests::production_open_initial_payload_rejects_legacy_hybrid_envelope ... ok
+test hybrid_olm_pqxdh::tests::production_open_initial_payload_accepts_canonical_hybrid_envelope ... ok
+test replay_protection::tests::replay_protection_allows_same_message_number_in_different_sessions ... ok
+test replay_protection::tests::staged_transaction_does_not_mark_seen_until_commit ... ok
+test room_key_distribution::tests::open_room_key_from_device_accepts_canonical_frame ... ok
+test room_key_distribution::tests::open_room_key_from_device_legacy_migration_accepts_legacy_payload ... ok
+test room_key_distribution::tests::open_room_key_from_device_rejects_wrong_recipient_device ... ok
+test room_key_distribution::tests::open_room_key_from_device_rejects_wrong_recipient_user ... ok
+test room_key_distribution::tests::production_policy_accepts_pq_room_key_transport_on_open ... ok
+test room_key_distribution::tests::production_policy_accepts_pq_room_key_transport_on_seal ... ok
+test room_key_distribution::tests::production_policy_rejects_legacy_room_key_payload_on_open ... ok
+test room_key_distribution::tests::production_policy_rejects_non_pq_room_key_transport_on_open ... ok
+test room_key_distribution::tests::production_policy_rejects_non_pq_room_key_transport_on_seal ... ok
+test room_key_distribution::tests::seal_room_key_for_device_uses_canonical_frame ... ok
+test room_key_distribution::tests::test_support_policy_accepts_legacy_room_key_payload_on_open ... ok
+test room_session::tests::explicit_legacy_parsers_reject_canonical_frames ... ok
+test room_session::tests::prepared_inbound_decrypt_does_not_mutate_until_commit ... ok
+test room_session::tests::prepared_outbound_encrypt_does_not_mutate_until_commit ... ok
+test room_session::tests::room_inbound_session_canonical_frame_roundtrip ... ok
+test room_session::tests::room_inbound_session_storage_serialization_is_deterministic ... ok
+test replay_protection::tests::staged_transaction_rejects_duplicate_within_same_transaction ... ok
+test room_session::tests::room_inbound_session_store_secret_store_roundtrip ... ok
+test replay_protection::tests::initial_pqxdh_can_be_staged_and_committed ... ok
+test replay_protection::tests::replay_protection_rejects_recorded_room_key_event ... ok
+test room_session::tests::room_key_payload_canonical_frame_roundtrip ... ok
+test room_session::tests::room_message_envelope_canonical_frame_roundtrip ... ok
+test room_session::tests::room_outbound_inbound_encrypt_decrypt_still_works ... ok
+test room_session::tests::stale_prepared_outbound_encrypt_step_is_rejected ... ok
+test room_session::tests::stale_prepared_inbound_decrypt_step_is_rejected ... ok
+test signed_pq_key::tests::explicit_legacy_parser_rejects_canonical_frame ... ok
+test signed_pq_key::tests::canonical_parser_rejects_legacy_payload ... ok
+test signed_pq_key::tests::reject_bad_algorithm ... ok
+test signed_pq_key::tests::signed_pq_public_key_canonical_frame_has_expected_header ... ok
+test signed_pq_key::tests::reject_bad_version ... ok
+test signed_pq_key::tests::signed_pq_public_key_canonical_frame_roundtrip ... ok
+test signed_pq_key::tests::signed_pq_public_key_from_bytes_rejects_legacy_payload ... ok
+test signed_pq_key::tests::signed_pq_public_key_from_bytes_accepts_canonical_frame ... ok
+test replay_protection::tests::staged_transaction_marks_seen_after_commit ... ok
+test signed_pq_key::tests::signed_pq_public_key_from_canonical_or_legacy_accepts_legacy ... ok
+test signed_pq_key::tests::signed_pq_public_key_from_canonical_or_legacy_accepts_canonical ... ok
+test replay_protection::tests::replay_protection_rejects_recorded_triple_envelope ... ok
+test replay_protection::tests::replay_protection_rejects_duplicate_record ... ok
+test signed_pq_key::tests::signed_pq_public_key_roundtrip_legacy_payload ... ok
+test signed_pq_key::tests::signed_pq_public_key_verifies_after_canonical_roundtrip ... ok
+test trust_store::tests::key_transparency_placeholder_verifies_expected_identity_but_is_not_production_ready ... ok
+test room_session::tests::room_inbound_session_store_save_to_dir_writes_canonical_frames_and_loads_back ... ok
+test test_file_key_store::tests::corrupt_local_pickle_key_is_rejected ... ok
+test replay_protection::tests::replay_protection_persists_recorded_triple_envelope ... ok
+test trust_store::tests::safety_number_is_stable_regardless_of_input_order ... ok
+test trust_store::tests::safety_number_changes_when_peer_identity_key_changes ... ok
+test test_file_key_store::tests::local_pickle_key_is_stable_for_same_owner ... ok
+test trust_store::tests::identity_key_change_after_pin_is_rejected ... ok
+test trust_store::tests::trust_store_parser_accepts_single_identity ... ok
+test trust_store::tests::trust_store_parser_rejects_duplicate_identity ... ok
+test trust_store::tests::trust_store_parser_rejects_malformed_line ... ok
+test trust_store::tests::trust_store_parser_rejects_unknown_trust_state ... ok
+test verified_room_state::tests::server_cannot_invent_join_without_invite ... ok
+test verified_room_state::tests::unsigned_payload_changes_when_membership_target_changes ... ok
+test trust_store::tests::staged_transaction_does_not_modify_store_until_commit ... ok
+test trust_store::tests::mark_verified_after_wrong_safety_number_fails ... ok
+test test_file_key_store::tests::local_pickle_key_is_different_per_owner ... ok
+test trust_store::tests::mark_verified_after_matching_safety_number_succeeds ... ok
+test trust_store::tests::staged_transaction_persists_after_commit ... ok
+test trust_store::tests::safety_number_pin_and_verify_are_committed_atomically ... ok
+test trust_store::tests::blocked_device_cannot_be_marked_verified_by_normal_flow ... ok
+
+test result: ok. 193 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test alice_bob_single_flow_covers_handshake_chat_room_and_adversarial_cases ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.15s
+
+
+running 3 tests
+test tampered_sparse_triple_ciphertext_and_commit_failure_are_rejected ... ok
+test server_key_substitution_tofu_replacement_and_revoked_device_attacks_are_rejected ... ok
+test alice_and_bob_create_keys_handshake_chat_async_room_and_replay_flow ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.76s
+
+
+running 3 tests
+test group_core_upgrade_key_request_and_forwarded_key_are_fail_closed_until_supported ... ok
+test group_core_upgrade_inbound_room_key_policy_rejects_stale_and_unauthorized_contexts ... ok
+test group_core_upgrade_room_message_policy_handles_out_of_order_and_rejects_retired_contexts ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+
+
+running 1 test
+test group_three_users_multi_device_adversarial_room_flow ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.41s
+
+
+running 9 tests
+test compare_and_set_rejects_stale_concurrent_writer ... ok
+test accepts_first_marker_with_state_digest ... ok
+test rejects_equal_marker_with_different_state_digest ... ok
+test accepts_strictly_increasing_marker ... ok
+test rejects_lower_marker_after_trusted_generation_advances ... ok
+test marker_is_bound_to_owner_device_domain_and_scope ... ok
+test compare_and_advance_rejects_stale_or_non_increasing_writer ... ok
+test rejects_missing_marker_in_production_validation ... ok
+test strong_rollback_store_rejects_generation_only_marker ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test common_world_setup_compiles_and_bootstraps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+
+running 4 tests
+test same_room_message_two_prepared_decrypt_steps_only_one_commit_exposes_plaintext ... ok
+test two_prepared_room_outbound_encrypt_steps_only_one_can_commit ... ok
+test same_one_to_one_ciphertext_exposes_plaintext_at_most_once ... ok
+test same_room_key_event_two_open_attempts_only_first_installs_session ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+
+running 5 tests
+test room_message_envelope_metadata_rebinding_is_rejected_before_aead_open ... ok
+test room_message_from_room_a_cannot_be_decrypted_by_room_b_session ... ok
+test sparse_triple_ciphertext_cannot_be_replayed_under_wrong_hybrid_session_id ... ok
+test room_key_event_header_rebinding_to_other_room_or_session_is_rejected ... ok
+test one_to_one_ciphertext_for_alice_bob_cannot_be_decrypted_by_independent_alice_mallory_world ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+
+running 9 tests
+test pq_prekey_claim_exhaustion_is_not_silently_reused ... ok
+test pq_prekey_claim_missing_inventory_fails_closed_instead_of_falling_back ... ok
+test outbound_pqxdh_setup_rejects_initiator_bundle_substitution ... ok
+test outbound_pqxdh_setup_rejects_responder_bundle_substitution ... ok
+test initial_pqxdh_open_rejects_expected_identity_rebinding ... ok
+test initial_pqxdh_open_rejects_wrong_classical_session_id ... ok
+test initial_pqxdh_open_rejects_same_identity_initiator_key_replacement ... ok
+test initial_pqxdh_open_rejects_same_identity_responder_key_replacement ... ok
+test initial_pqxdh_open_rejects_wrong_responder_pq_private_key ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+
+running 5 tests
+test room_key_for_one_verified_device_cannot_be_opened_as_another_verified_device ... ok
+test same_user_same_device_silent_key_replacement_is_rejected ... ok
+test same_user_unverified_second_device_does_not_inherit_verified_phone_trust ... ok
+test newly_added_device_can_receive_room_key_only_after_explicit_verification ... ok
+test revoked_old_device_remains_rejected_after_new_rotated_device_is_verified ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+
+running 6 tests
+test canonical_frame_type_confusion_is_rejected_by_specific_envelope_parsers ... ok
+test parser_rejects_garbage_inputs_without_panic ... ok
+test room_message_rejects_empty_truncated_and_legacy_payloads_on_canonical_path ... ok
+test mutated_room_message_frames_never_panic_or_authenticate ... ok
+test sparse_triple_rejects_empty_truncated_and_legacy_payloads_on_production_path ... ok
+test mutated_sparse_triple_frames_never_panic_or_expose_plaintext ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+running 5 tests
+test stale_member_epoch_cannot_receive_room_key ... ok
+test stale_room_epoch_cannot_receive_room_key ... ok
+test removed_or_non_member_recipient_cannot_receive_room_key_even_if_device_is_verified ... ok
+test room_key_share_is_allowed_when_room_and_member_epochs_are_current ... ok
+test future_or_mismatched_epoch_values_are_not_accepted_as_current_state ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+
+
+running 6 tests
+test unverified_device_cannot_receive_room_key_under_require_verified_policy ... ok
+test non_pq_transport_cannot_seal_room_key_when_policy_requires_pq ... ok
+test room_key_for_bob_phone_cannot_be_opened_by_wrong_recipient_context ... ok
+test verified_device_can_receive_and_use_room_key ... ok
+test replayed_room_key_event_is_rejected_before_session_reinstall ... ok
+test blocked_revoked_and_removed_devices_cannot_receive_room_key ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s
+
+
+running 7 tests
+test replay_log_rollback_must_not_allow_room_key_event_reinstall_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test room_inbound_session_rollback_must_not_redecrypt_old_message_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test trust_store_rollback_must_not_revive_revoked_device_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test stale_room_outbound_encrypt_step_cannot_overwrite_newer_session_state ... ok
+test stale_room_inbound_decrypt_step_cannot_overwrite_newer_session_state ... ok
+test uncommitted_replay_transaction_does_not_mutate_replay_state ... ok
+test replay_protected_room_key_event_rejects_same_event_without_rollback ... ok
+
+test result: ok. 4 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.30s
+
+
+running 3 tests
+test malicious_server_cannot_add_mallory_without_authorized_invite_and_join ... ok
+test kicked_member_cannot_receive_new_room_key_context ... ok
+test authorized_invite_then_target_signed_join_can_receive_room_key_context ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test production_verified_wrappers_bind_room_key_to_verified_room_state_hash ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+
+running 8 tests
+test backup_recovery_key_debug_is_redacted ... ok
+test backup_seal_rejects_records_from_other_owner_or_device ... ok
+test malformed_backup_envelope_bytes_are_rejected ... ok
+test backup_open_rejects_wrong_expected_context ... ok
+test backup_open_rejects_wrong_recovery_key ... ok
+test backup_open_rejects_tampered_ciphertext ... ok
+test backup_open_rejects_tampered_public_header_aad ... ok
+test backup_roundtrip_preserves_typed_records_without_exposing_debug_secrets ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test safety_number_cannot_satisfy_cross_signing_or_kt_requirement ... ok
+test key_transparency_fresh_subject_bound_proof_satisfies_strict_requirement ... ok
+test existing_verified_identity_cannot_be_silently_downgraded_to_tofu ... ok
+test terminal_trust_state_rejects_even_valid_key_transparency_evidence ... ok
+test kt_and_cross_signing_reject_subject_or_fingerprint_substitution ... ok
+test key_transparency_rejects_stale_unknown_or_incomplete_proofs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 4 tests
+test p1_release_gate_forbidden_patterns_are_covered ... ok
+test p1_security_docs_are_present ... ok
+test p1_security_docs_do_not_contain_placeholder_markers ... ok
+test p1_runtime_or_secret_artifacts_are_not_committed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+
+running 5 tests
+test p1_marker_encoding_rejects_wrong_scope_and_tampering ... ok
+test p1_initial_save_and_load_binds_state_to_monotonic_marker ... ok
+test p1_stale_loaded_state_cannot_commit_after_newer_generation ... ok
+test p1_production_context_exposes_rollback_protected_wrappers ... ok
+test p1_rollback_of_secret_store_state_is_rejected_by_monotonic_generation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test secret_bytes_and_records_redact_debug_output ... ok
+test default_compare_and_swap_fails_closed_until_backend_implements_versioning ... ok
+test typed_secret_store_binds_namespace_to_owner_device ... ok
+test delete_record_removes_only_exact_namespace_and_storage_key ... ok
+test typed_secret_store_binds_aad_to_version_user_device_type_and_record_id ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test backup_seal_rejects_records_from_other_owner_or_device ... ok
+test recovery_key_length_and_debug_output_are_hardened ... ok
+test malformed_envelope_bytes_fail_closed ... ok
+test backup_envelope_debug_does_not_expose_record_secrets ... ok
+test restore_rejects_wrong_expected_owner_device_backup_id_version_and_created_at ... ok
+test valid_backup_roundtrip_still_restores_all_records ... ok
+test restore_rejects_salt_nonce_ciphertext_and_tag_tampering ... ok
+test restore_rejects_header_context_rebinding_even_when_expected_context_matches_mutation ... ok
+test restore_adapter_is_all_or_nothing_when_backup_open_fails ... ok
+test envelope_parser_rejects_truncation_trailing_bytes_and_malformed_ciphertext_lengths ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test garbage_inputs_fail_closed_without_panic ... ok
+test canonical_frame_rejects_header_length_and_trailing_mutations ... ok
+test room_message_context_and_ciphertext_mutations_do_not_authenticate ... ok
+test backup_export_envelope_rejects_wrong_context_key_and_tampering ... ok
+test canonical_roundtrips_still_work_for_supported_envelopes ... ok
+test production_strict_paths_reject_legacy_payload_downgrade_attempts ... ok
+test envelope_specific_parsers_reject_frame_type_confusion ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test security_fuzz_targets_are_declared_in_fuzz_cargo_toml ... ok
+test security_fuzz_target_files_exist_and_use_libfuzzer_entrypoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test outbound_setup_rejects_classical_one_time_key_substitution ... ok
+test outbound_setup_rejects_classical_curve25519_identity_key_substitution ... ok
+test outbound_setup_rejects_missing_or_empty_signed_pq_prekey_bundle ... ok
+test outbound_setup_rejects_tampered_signed_pq_prekey_bundle ... ok
+test outbound_setup_rejects_wrong_expected_initiator_device_id ... ok
+test outbound_setup_rejects_wrong_expected_responder_device_id ... ok
+test initial_open_rejects_truncated_pq_ciphertext ... ok
+test initial_open_rejects_unsupported_pq_algorithm_without_plaintext ... ok
+test initial_open_rejects_legacy_hybrid_envelope_payload_in_production ... ok
+test initial_open_rejects_tampered_pq_ciphertext ... ok
+test failed_initial_open_does_not_return_inbound_session_material ... ok
+test initial_open_rejects_tampered_initial_payload_ciphertext ... ok
+test successful_initial_open_still_roundtrips_expected_plaintext ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 7 tests
+test stale_verified_trust_decision_cannot_be_reused_as_tofu_for_new_session ... ok
+test cross_signing_and_kt_evidence_must_bind_subject_and_fingerprint ... ok
+test unknown_or_observed_new_device_is_not_trusted_for_sensitive_room_keys ... ok
+test identity_key_replacement_for_existing_device_is_rejected ... ok
+test tofu_pinned_device_needs_explicit_verified_state_for_strict_room_policy ... ok
+test valid_verified_device_lifecycle_still_allows_strict_room_key_policy ... ok
+test terminal_negative_device_states_block_room_keys_and_identity_evidence ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+
+
+running 2 tests
+test production_prelude_exposes_safe_entrypoints ... ok
+test production_prelude_does_not_reexport_raw_or_legacy_helpers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test encoded_marker_round_trips_state_digest ... ok
+test load_rejects_same_generation_with_tampered_state_plaintext ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test outbound_room_message_policy_rejects_retired_session_and_stale_membership ... ok
+test room_message_receive_policy_rejects_invalid_sender_epoch_and_session_state ... ok
+test room_message_replay_is_rejected_after_policy_allows_first_decrypt ... ok
+test room_key_share_decision_reports_specific_withheld_reasons ... ok
+test room_key_share_rejects_wrong_room_session_sender_and_recipient_contexts ... ok
+test room_key_receive_rejects_wrong_room_session_sender_and_recipient_metadata ... ok
+test room_key_receive_rejects_stale_membership_and_device_contexts_before_open ... ok
+test room_key_open_with_epoch_policy_rejects_replayed_or_stale_epoch_event ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+
+running 6 tests
+test debug_and_error_output_do_not_expose_secret_material ... ok
+test authenticated_store_roundtrips_without_plaintext_at_rest ... ok
+test record_context_is_bound_to_owner_device_type_record_id_and_version ... ok
+test delete_record_only_removes_the_exact_bound_record ... ok
+test tampered_ciphertext_tag_or_aad_is_rejected ... ok
+test compare_and_swap_requires_current_version_and_advances_atomically ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test successful_receive_state_commit_allows_plaintext_release ... ok
+test failing_receive_state_commit_zeroizes_plaintext_and_publishes_no_records ... ok
+test failing_receive_state_commit_zeroizes_plaintext_batch ... ok
+test room_prepare_decrypt_does_not_mutate_until_commit ... ok
+test stale_room_decrypt_step_cannot_commit_after_state_advanced ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test tampering_signed_room_state_target_is_rejected ... ok
+test joined_non_admin_cannot_invite_another_device ... ok
+test leave_removes_device_and_changes_state_hash ... ok
+test linear_chain_rejects_wrong_prev_epoch_skip_and_replay ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test p3_production_context_constructs_redacted_security_events ... ok
+test p3_security_event_debug_redacts_raw_identifiers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test p3_production_context_exposes_versioned_state_envelope_wrappers ... ok
+test p3_versioned_state_envelope_matches_stable_test_vector ... ok
+test p3_versioned_state_envelope_round_trips_and_binds_context ... ok
+test p3_versioned_state_envelope_rejects_payload_tampering ... ok
+test p3_versioned_state_envelope_rejects_wrong_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test generated_protocol_decoder_reads_exactly_and_rejects_trailing_bytes ... ok
+test generated_protocol_decoder_rejects_invalid_utf8_string ... ok
+test generated_protocol_decoder_rejects_truncated_length_prefixed_bytes ... ok
+test generated_frame_roundtrip_and_header_expectation_are_exact ... ok
+test generated_frame_rejects_unknown_header_values_and_reserved_bits ... ok
+test generated_frame_rejects_bad_magic_truncation_and_trailing_bytes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test generated_room_decrypt_prepare_does_not_commit_until_commit_is_called ... ok
+test generated_room_inbound_session_store_roundtrips_through_secret_store_with_aad ... ok
+test generated_room_decrypt_stale_prepared_step_fails_closed ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test generated_identity_cross_signing_and_kt_reject_subject_or_fingerprint_confusion ... ok
+test generated_room_key_share_policy_matrix_returns_specific_withheld_reasons ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 4 tests
+test generated_secret_store_compare_and_swap_default_fails_closed ... ok
+test generated_typed_secret_store_binds_version_into_aad_and_deletes_records ... ok
+test generated_backup_restore_rejects_context_drift_even_when_key_is_correct ... ok
+test generated_backup_envelope_rejects_trailing_truncated_and_bad_magic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test generated_strict_repo_must_not_contain_nested_duplicate_project ... ok
+test generated_strict_production_prelude_must_not_export_in_memory_test_transaction ... ok
+test generated_strict_public_fake_key_server_must_not_be_in_production_module ... ok
+test generated_strict_legacy_parsers_must_be_cfg_gated_out_of_production_api ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 5 tests
+test phase10_test_support_modules_are_not_exported_unconditionally ... ok
+test phase10_public_protocol_test_vectors_are_retained ... ok
+test phase10_production_feature_guard_is_documented_and_present ... ok
+test phase10_release_and_audit_docs_exist ... ok
+test phase10_forbidden_demo_and_local_secret_artifacts_are_absent ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 7 tests
+test phase11_required_audit_documents_exist ... ok
+test phase11_test_index_lists_all_phase_tests_and_negative_gates ... ok
+test phase11_invariants_cover_production_replay_room_and_backup ... ok
+test phase11_traceability_maps_threats_to_tests ... ok
+test phase11_protocol_spec_mentions_core_security_controls ... ok
+test phase11_known_limitations_keep_system_boundary_explicit ... ok
+test phase11_scripts_are_dependency_light_and_manifest_script_targets_json ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 7 tests
+test phase1_production_accepts_canonical_frame_prefix ... ok
+test phase1_production_context_always_returns_production_policy ... ok
+test phase1_production_policy_is_strict ... ok
+test phase1_production_rejects_identity_change ... ok
+test phase1_production_rejects_non_pq_room_key_transport ... ok
+test phase1_production_rejects_missing_pq_prekey ... ok
+test phase1_production_rejects_legacy_frame_prefix ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test phase2_prelude_exposes_production_context ... ok
+test phase2_production_context_uses_strict_policy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test phase3_memory_transaction_commits_staged_records ... ok
+test phase3_memory_transaction_rollback_drops_staged_records ... ok
+test phase3_receive_commit_markers_stage_ratchet_replay_and_commit_marker ... ok
+test phase3_failing_commit_does_not_publish_staged_records ... ok
+test phase3_record_key_derives_stable_aad ... ok
+test phase3_transactional_decrypt_result_debug_redacts_plaintext ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test phase4_aad_changes_when_security_scope_changes ... ok
+test phase4_high_sensitivity_classification_marks_key_material ... ok
+test phase4_record_debug_redacts_secret_payload ... ok
+test phase4_secret_debug_redacts_plaintext ... ok
+test phase4_secret_record_key_derives_canonical_namespace_key_and_aad ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test phase5_unverified_device_is_recorded_but_cannot_receive_room_keys ... ok
+test phase5_identity_replacement_is_rejected_even_before_verification ... ok
+test phase5_tofu_and_verified_policies_are_explicit ... ok
+test phase5_production_wrapper_refuses_to_seal_room_key_for_ineligible_device ... ok
+test phase5_terminal_negative_states_cannot_be_silently_reauthorized ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+
+running 8 tests
+test client_e2ee_allows_current_epoch_verified_member_over_pq_transport ... ok
+test client_e2ee_withholds_room_key_from_non_member_even_if_device_is_verified ... ok
+test client_e2ee_rejects_wrong_room_binding ... ok
+test client_e2ee_rejects_wrong_recipient_binding ... ok
+test client_e2ee_rejects_stale_member_epoch ... ok
+test production_wrapper_rejects_non_pq_room_key_transport_before_sealing ... ok
+test client_e2ee_rejects_stale_room_epoch ... ok
+test client_e2ee_withholds_room_key_from_revoked_device ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+
+running 7 tests
+test phase7_canonical_roundtrip_still_works_after_negative_vector_hardening ... ok
+test phase7_production_policy_matches_parser_boundary ... ok
+test phase7_client_e2ee_rejects_legacy_payloads_on_production_strict_paths ... ok
+test phase7_server_relayed_length_prefix_mutations_are_rejected_by_client_e2ee ... ok
+test phase7_client_e2ee_rejects_frame_type_confusion_across_envelope_parsers ... ok
+test phase7_server_relayed_frame_header_mutations_are_rejected_by_client_e2ee ... ok
+test phase7_deterministic_fuzz_smoke_for_frame_parser_never_panics ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test phase8_cross_signing_wrong_subject_is_rejected ... ok
+test phase8_tofu_only_is_rejected_when_key_transparency_is_required ... ok
+test phase8_existing_verified_device_cannot_silently_downgrade_to_tofu ... ok
+test phase8_cross_signing_valid_proof_is_high_assurance ... ok
+test phase8_key_transparency_wrong_fingerprint_is_rejected ... ok
+test phase8_stale_or_incomplete_key_transparency_proof_is_rejected ... ok
+test phase8_safety_number_evidence_can_promote_to_verified ... ok
+test phase8_valid_key_transparency_proof_is_highest_assurance ... ok
+test phase8_terminal_negative_trust_state_rejects_all_identity_evidence ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 9 tests
+test phase9_recovery_key_must_be_high_entropy_length ... ok
+test phase9_records_from_other_user_or_device_are_rejected_before_encrypt ... ok
+test phase9_wrong_backup_version_is_rejected ... ok
+test phase9_wrong_user_device_context_is_rejected ... ok
+test phase9_public_header_aad_is_bound_to_nonce_and_context ... ok
+test phase9_wrong_recovery_key_is_rejected ... ok
+test phase9_tampered_backup_envelope_is_rejected ... ok
+test phase9_client_encrypts_backup_and_restores_records ... ok
+test phase9_production_wrapper_roundtrips_backup_records ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test test_vector_frame_v2_device_bundle_payload_stub_matches_decoder ... ok
+test test_vector_frame_v1_hybrid_envelope_matches_decoder ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Compiling safe-e2ee-core v0.1.0 (C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 16s
+     Running unittests src\lib.rs (target\debug\deps\safe_e2ee_core-7f813761620f115d.exe)
+     Running unittests src\main.rs (target\debug\deps\safe_e2ee_core-f25ea9c3afb87f7a.exe)
+     Running tests\e2ee_alice_bob_full_adversarial_system_flow.rs (target\debug\deps\e2ee_alice_bob_full_adversarial_system_flow-e876e4d8cb980c34.exe)
+     Running tests\e2ee_alice_bob_full_system_flow.rs (target\debug\deps\e2ee_alice_bob_full_system_flow-8c71c99f2d49e2bd.exe)
+     Running tests\e2ee_group_core_upgrade_flow.rs (target\debug\deps\e2ee_group_core_upgrade_flow-380ebdff2fc39fd5.exe)
+     Running tests\e2ee_group_multi_user_multi_device_adversarial_flow.rs (target\debug\deps\e2ee_group_multi_user_multi_device_adversarial_flow-5380e976011b99c9.exe)
+     Running tests\e2ee_p0_anti_rollback_marker.rs (target\debug\deps\e2ee_p0_anti_rollback_marker-67a417c72a3773c5.exe)
+     Running tests\e2ee_p0_common_smoke.rs (target\debug\deps\e2ee_p0_common_smoke-fb77a5e355cf14f3.exe)
+     Running tests\e2ee_p0_concurrency_race.rs (target\debug\deps\e2ee_p0_concurrency_race-7ce9714235218082.exe)
+     Running tests\e2ee_p0_cross_context_replay.rs (target\debug\deps\e2ee_p0_cross_context_replay-db1cb53f346f1b01.exe)
+     Running tests\e2ee_p0_handshake_downgrade.rs (target\debug\deps\e2ee_p0_handshake_downgrade-a9b480598ebaa85a.exe)
+     Running tests\e2ee_p0_multi_device_rotation.rs (target\debug\deps\e2ee_p0_multi_device_rotation-28010c124c10e4ba.exe)
+     Running tests\e2ee_p0_parser_negative_vectors.rs (target\debug\deps\e2ee_p0_parser_negative_vectors-7f6568cf2f561977.exe)
+     Running tests\e2ee_p0_room_epoch_policy.rs (target\debug\deps\e2ee_p0_room_epoch_policy-f341bee5a8a26d55.exe)
+     Running tests\e2ee_p0_room_key_policy.rs (target\debug\deps\e2ee_p0_room_key_policy-2e2c5333a72ef8e6.exe)
+     Running tests\e2ee_p0_storage_rollback.rs (target\debug\deps\e2ee_p0_storage_rollback-496fbd7192f83b0f.exe)
+     Running tests\e2ee_p0_verified_room_membership.rs (target\debug\deps\e2ee_p0_verified_room_membership-98df6a671d0cf188.exe)
+     Running tests\e2ee_p0_verified_room_state_production_wrappers.rs (target\debug\deps\e2ee_p0_verified_room_state_production_wrappers-a6340c905386bb67.exe)
+     Running tests\e2ee_p1_backup_export_recovery.rs (target\debug\deps\e2ee_p1_backup_export_recovery-1abc8e2ec22a5848.exe)
+     Running tests\e2ee_p1_identity_evidence_kt_cross_signing.rs (target\debug\deps\e2ee_p1_identity_evidence_kt_cross_signing-98d14cd354c6bbd7.exe)
+     Running tests\e2ee_p1_release_audit_gate.rs (target\debug\deps\e2ee_p1_release_audit_gate-bc6a46d2bbced507.exe)
+     Running tests\e2ee_p1_rollback_protected_state_store.rs (target\debug\deps\e2ee_p1_rollback_protected_state_store-aa8f788a5d42d1e8.exe)
+     Running tests\e2ee_p1_secret_store_redaction_contract.rs (target\debug\deps\e2ee_p1_secret_store_redaction_contract-259334f7c1c4ea42.exe)
+     Running tests\e2ee_p2_backup_restore_negative_vectors.rs (target\debug\deps\e2ee_p2_backup_restore_negative_vectors-644b6808d325a3f4.exe)
+     Running tests\e2ee_p2_envelope_negative_vectors.rs (target\debug\deps\e2ee_p2_envelope_negative_vectors-f0ab3b6bef104e57.exe)
+     Running tests\e2ee_p2_fuzz_target_registry.rs (target\debug\deps\e2ee_p2_fuzz_target_registry-00b3728c75de399c.exe)
+     Running tests\e2ee_p2_handshake_identity_negative_vectors.rs (target\debug\deps\e2ee_p2_handshake_identity_negative_vectors-5da7293a95c5791d.exe)
+     Running tests\e2ee_p2_identity_device_lifecycle_negative_vectors.rs (target\debug\deps\e2ee_p2_identity_device_lifecycle_negative_vectors-d9de2159d8dab848.exe)
+     Running tests\e2ee_p2_production_api_surface.rs (target\debug\deps\e2ee_p2_production_api_surface-d2239a4039474c8a.exe)
+     Running tests\e2ee_p2_rollback_state_digest_binding.rs (target\debug\deps\e2ee_p2_rollback_state_digest_binding-460cccd5e9670738.exe)
+     Running tests\e2ee_p2_room_group_policy_negative_vectors.rs (target\debug\deps\e2ee_p2_room_group_policy_negative_vectors-a8e375216dbb7d12.exe)
+     Running tests\e2ee_p2_secret_store_contract_negative_vectors.rs (target\debug\deps\e2ee_p2_secret_store_contract_negative_vectors-5deba10b735852ef.exe)
+     Running tests\e2ee_p2_transactional_decrypt_contract.rs (target\debug\deps\e2ee_p2_transactional_decrypt_contract-a0662b95d99de250.exe)
+     Running tests\e2ee_p2_verified_room_state_invariants.rs (target\debug\deps\e2ee_p2_verified_room_state_invariants-1cf94e1b7eee8fd7.exe)
+     Running tests\e2ee_p3_security_event_redaction.rs (target\debug\deps\e2ee_p3_security_event_redaction-416a286eb4de6500.exe)
+     Running tests\e2ee_p3_versioned_state_envelope.rs (target\debug\deps\e2ee_p3_versioned_state_envelope-52ac08a956619c0a.exe)
+     Running tests\generated_01_protocol_encoding_boundaries.rs (target\debug\deps\generated_01_protocol_encoding_boundaries-a7da6c7dce0590dc.exe)
+     Running tests\generated_02_room_session_transaction_store.rs (target\debug\deps\generated_02_room_session_transaction_store-b5eae080dbfa434e.exe)
+     Running tests\generated_03_identity_room_policy_matrix.rs (target\debug\deps\generated_03_identity_room_policy_matrix-d825c9ade3460f29.exe)
+     Running tests\generated_04_backup_secret_store_contract.rs (target\debug\deps\generated_04_backup_secret_store_contract-30f9884e9f59ea2d.exe)
+     Running tests\generated_05_strict_production_gates.rs (target\debug\deps\generated_05_strict_production_gates-bf203b8ce22dfafa.exe)
+     Running tests\phase10_release_hygiene_audit_prep.rs (target\debug\deps\phase10_release_hygiene_audit_prep-6fe45b5a186f138b.exe)
+     Running tests\phase11_audit_package.rs (target\debug\deps\phase11_audit_package-d3142e605ac8ac71.exe)
+     Running tests\phase1_production_lock.rs (target\debug\deps\phase1_production_lock-14111fcf209b2d7c.exe)
+     Running tests\phase2_safe_api_surface.rs (target\debug\deps\phase2_safe_api_surface-456c3798928f0cfa.exe)
+     Running tests\phase3_replay_ratchet_persistence.rs (target\debug\deps\phase3_replay_ratchet_persistence-347b09cb4b759645.exe)
+     Running tests\phase4_e2ee_secret_state_contract.rs (target\debug\deps\phase4_e2ee_secret_state_contract-7f73a40bea966701.exe)
+     Running tests\phase5_identity_trust_device_state.rs (target\debug\deps\phase5_identity_trust_device_state-f59e89478b9a9d62.exe)
+     Running tests\phase6_room_group_key_hardening.rs (target\debug\deps\phase6_room_group_key_hardening-9b1e6821fe4b6cb3.exe)
+     Running tests\phase7_parser_envelope_negative_vectors.rs (target\debug\deps\phase7_parser_envelope_negative_vectors-1bd8f8a8fc1b050e.exe)
+     Running tests\phase8_key_transparency_cross_signing_interface.rs (target\debug\deps\phase8_key_transparency_cross_signing_interface-917a485225665891.exe)
+     Running tests\phase9_backup_export_encryption_envelope.rs (target\debug\deps\phase9_backup_export_encryption_envelope-1ef28b661163b908.exe)
+     Running tests\post_quantum_negative_vectors.rs (target\debug\deps\post_quantum_negative_vectors-41153ba73d797ec3.exe)
+     Running tests\post_quantum_production_hardening.rs (target\debug\deps\post_quantum_production_hardening-14f4a37f63a6448c.exe)
+     Running tests\post_quantum_vectors.rs (target\debug\deps\post_quantum_vectors-6b406a6627080d69.exe)
+     Running tests\protocol_canonical_compat.rs (target\debug\deps\protocol_canonical_compat-f871d151f8d039ec.exe)
+     Running tests\protocol_frame_negative.rs (target\debug\deps\protocol_frame_negative-3a2d142720fac868.exe)
+     Running tests\protocol_test_vectors.rs (target\debug\deps\protocol_test_vectors-7a8bef541a89e5d6.exe)
+
+EXIT_CODE: 0

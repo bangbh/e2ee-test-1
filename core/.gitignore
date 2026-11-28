@@ -1,0 +1,15 @@
+/target
+/test_key_material
+/store
+/demo_key_material
+/serialized_matrix_pq_demo
+*.bak
+*.bak.*
+*.patch
+*.tmp
+.DS_Store
+
+# Local audit evidence is generated per machine/run and should not be committed by default.
+docs/security/evidence/*
+!docs/security/evidence/.gitkeep
+!docs/security/evidence/README.md

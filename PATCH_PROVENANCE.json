@@ -1,0 +1,11 @@
+{
+  "upstream_zip_sha256": "7c6bb8e35e9e35ac8b7e2075ac4fdb6043f6aa7cb87b84d3970eeafedf852127",
+  "upstream_filename": "safe-e2ee-core-production-10-11.zip",
+  "patches_applied": [
+    "01_src_room_key_migration_policy.patch",
+    "02_tests.patch",
+    "03_examples_testbed_bench.patch"
+  ],
+  "native_app": "JNI Rust bridge for Android arm64-v8a; original SafeMeet core used for measurements",
+  "compilation_status": "NOT BUILT: no Rust/Cargo, Android SDK, Android NDK, Gradle, or internet in authoring environment"
+}

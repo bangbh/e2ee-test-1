@@ -1,0 +1,62 @@
+theory SafeMeet_Combined_E2EE_Assurance
+begin
+
+/*
+ * Small combined query model for branch compromise and recovery questions.
+ * This is a query scaffold, not a complete PCS proof. A later refinement must
+ * add explicit receive state, retransmission and selective-drop scheduling.
+ */
+
+builtins: hashing
+
+functions:
+  succ/1,
+  hybrid/3
+
+rule Start_Bound_Session:
+  [ Fr(~sid), Fr(~ec0), Fr(~pq0) ]
+  --[ BoundSessionStarted($A,$B,~sid) ]->
+  [ SessionState($A,$B,~sid,'n0','e0',~ec0,~pq0) ]
+
+rule Send_Protected:
+  let ctx = <sid,n,e>
+      k   = hybrid(h(<ec,~ec_next>),h(<pq,e,n>),ctx)
+      c   = <'protected',h(<~m,k,ctx>)>
+  in
+  [ SessionState($A,$B,sid,n,e,ec,pq), Fr(~m), Fr(~ec_next) ]
+  --[ ProtectedSend($A,$B,sid,n,e,h(c)), SecretMessage(~m) ]->
+  [ SessionState($A,$B,sid,succ(n),e,~ec_next,h(<pq,n>)), Out(c) ]
+
+rule Advance_Fresh_PQ_Epoch:
+  [ SessionState($A,$B,sid,n,e,ec,pq), Fr(~pq_new) ]
+  --[ FreshPQEpoch($A,$B,sid,succ(e)) ]->
+  [ SessionState($A,$B,sid,n,succ(e),ec,~pq_new) ]
+
+rule Compromise_EC:
+  [ SessionState($A,$B,sid,n,e,ec,pq) ]
+  --[ ECCompromise($A,$B,sid,n,e) ]->
+  [ SessionState($A,$B,sid,n,e,ec,pq), Out(ec) ]
+
+rule Compromise_PQ:
+  [ SessionState($A,$B,sid,n,e,ec,pq) ]
+  --[ PQCompromise($A,$B,sid,n,e) ]->
+  [ SessionState($A,$B,sid,n,e,ec,pq), Out(pq) ]
+
+rule Full_Compromise:
+  [ SessionState($A,$B,sid,n,e,ec,pq) ]
+  --[ FullCompromise($A,$B,sid,n,e) ]->
+  [ SessionState($A,$B,sid,n,e,ec,pq), Out(ec), Out(pq) ]
+
+lemma message_event_is_well_formed:
+  "All A B sid n e ch #i.
+     ProtectedSend(A,B,sid,n,e,ch)@i
+     ==> Ex #j. BoundSessionStarted(A,B,sid)@j & #j < #i"
+
+/*
+ * PCS target for refinement (not yet a theorem): after FullCompromise, a
+ * FreshPQEpoch generated from post-compromise entropy and successfully
+ * delivered/committed by both parties should restore later-message secrecy.
+ * The final model must make selective drop/retransmission explicit.
+ */
+
+end

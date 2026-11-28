@@ -1,0 +1,22 @@
+{
+  "schema": "current_behavior_test_vector",
+  "name": "Replay protection current key/hash behavior",
+  "source_file": "replay_protection.rs",
+  "initial_hybrid_setup": {
+    "owner": "alice",
+    "peer_device_id": "BOB_DEVICE",
+    "hybrid_envelope_hex": "4d50514652414d450200010001000000150000000101050000000102030405060000000a141e28323c",
+    "hybrid_envelope_hash_hex": "d760e0ed865663a170e6e8917e16d6188e93ff133e85bc9ce8d27ae17cfb092f",
+    "replay_key": "initial-olm-mlkem-v2|owner=alice|peer=BOB_DEVICE|hybrid_envelope_hash=d760e0ed865663a170e6e8917e16d6188e93ff133e85bc9ce8d27ae17cfb092f"
+  },
+  "ec_pq_epoch_envelope": {
+    "owner": "alice",
+    "peer_device_id": "BOB_DEVICE",
+    "hybrid_session_id": "safemeet-olm-mlkem768-v2:0123456789abcdef",
+    "session_hash_hex": "eb16fd35e13aff774a1817eaf6112e04f70e6d8ae084963598197ceb4d97820f",
+    "epoch_id": 8,
+    "message_number": 43,
+    "epoch_message_index": 0,
+    "replay_key": "triple-envelope-v1|owner=alice|peer=BOB_DEVICE|session=eb16fd35e13aff774a1817eaf6112e04f70e6d8ae084963598197ceb4d97820f|epoch=8|message_number=43|epoch_message_index=0"
+  }
+}

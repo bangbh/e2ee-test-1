@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'org.safemeet.benchmark'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.safemeet.benchmark'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0-bench'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes {
+        release { minifyEnabled false }
+        debug { minifyEnabled false }
+    }
+    sourceSets.main.jniLibs.srcDirs = ['src/main/jniLibs']
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,17 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_concurrency_race
+TIMESTAMP: 2026-06-20T23:19:52.6639639+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 4 tests
+test two_prepared_room_outbound_encrypt_steps_only_one_can_commit ... ok
+test same_room_message_two_prepared_decrypt_steps_only_one_commit_exposes_plaintext ... ok
+test same_one_to_one_ciphertext_exposes_plaintext_at_most_once ... ok
+test same_room_key_event_two_open_attempts_only_first_installs_session ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests\e2ee_p0_concurrency_race.rs (target\debug\deps\e2ee_p0_concurrency_race-7ce9714235218082.exe)
+
+EXIT_CODE: 0

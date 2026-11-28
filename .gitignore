@@ -1,0 +1,10 @@
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/**/*.so
+native/target/
+core/target/
+*.iml
+.idea/
+.DS_Store

@@ -1,0 +1,14 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_common_smoke
+TIMESTAMP: 2026-06-20T23:19:42.7187600+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 1 test
+test common_world_setup_compiles_and_bootstraps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\e2ee_p0_common_smoke.rs (target\debug\deps\e2ee_p0_common_smoke-fb77a5e355cf14f3.exe)
+
+EXIT_CODE: 0

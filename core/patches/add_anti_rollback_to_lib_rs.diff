@@ -1,0 +1,10 @@
+diff --git a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@
+ pub mod e2ee_secret_store;
++
++pub mod anti_rollback;
+ 
+ #[cfg(any(feature = "post-quantum", feature = "mlkem-pqcrypto"))]
+ pub mod e2ee_state_transaction;

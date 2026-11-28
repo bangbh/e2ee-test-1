@@ -1,0 +1,18 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_multi_device_rotation
+TIMESTAMP: 2026-06-20T23:19:50.3875420+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 5 tests
+test same_user_same_device_silent_key_replacement_is_rejected ... ok
+test same_user_unverified_second_device_does_not_inherit_verified_phone_trust ... ok
+test newly_added_device_can_receive_room_key_only_after_explicit_verification ... ok
+test room_key_for_one_verified_device_cannot_be_opened_as_another_verified_device ... ok
+test revoked_old_device_remains_rejected_after_new_rotated_device_is_verified ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running tests\e2ee_p0_multi_device_rotation.rs (target\debug\deps\e2ee_p0_multi_device_rotation-28010c124c10e4ba.exe)
+
+EXIT_CODE: 0

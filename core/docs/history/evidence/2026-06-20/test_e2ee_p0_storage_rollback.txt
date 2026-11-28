@@ -1,0 +1,20 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_storage_rollback
+TIMESTAMP: 2026-06-20T23:19:47.7094159+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 7 tests
+test replay_log_rollback_must_not_allow_room_key_event_reinstall_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test room_inbound_session_rollback_must_not_redecrypt_old_message_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test trust_store_rollback_must_not_revive_revoked_device_security_target ... ignored, security target: requires production anti-rollback storage/monotonic marker
+test stale_room_outbound_encrypt_step_cannot_overwrite_newer_session_state ... ok
+test stale_room_inbound_decrypt_step_cannot_overwrite_newer_session_state ... ok
+test uncommitted_replay_transaction_does_not_mutate_replay_state ... ok
+test replay_protected_room_key_event_rejects_same_event_without_rollback ... ok
+
+test result: ok. 4 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\e2ee_p0_storage_rollback.rs (target\debug\deps\e2ee_p0_storage_rollback-496fbd7192f83b0f.exe)
+
+EXIT_CODE: 0

@@ -1,0 +1,15 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p2_production_api_surface
+TIMESTAMP: 2026-06-20T23:19:55.6835551+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 2 tests
+test production_prelude_exposes_safe_entrypoints ... ok
+test production_prelude_does_not_reexport_raw_or_legacy_helpers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests\e2ee_p2_production_api_surface.rs (target\debug\deps\e2ee_p2_production_api_surface-d2239a4039474c8a.exe)
+
+EXIT_CODE: 0

@@ -1,0 +1,19 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_parser_negative_vectors
+TIMESTAMP: 2026-06-20T23:19:48.6506941+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 6 tests
+test canonical_frame_type_confusion_is_rejected_by_specific_envelope_parsers ... ok
+test parser_rejects_garbage_inputs_without_panic ... ok
+test room_message_rejects_empty_truncated_and_legacy_payloads_on_canonical_path ... ok
+test mutated_room_message_frames_never_panic_or_authenticate ... ok
+test sparse_triple_rejects_empty_truncated_and_legacy_payloads_on_production_path ... ok
+test mutated_sparse_triple_frames_never_panic_or_expose_plaintext ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running tests\e2ee_p0_parser_negative_vectors.rs (target\debug\deps\e2ee_p0_parser_negative_vectors-7f6568cf2f561977.exe)
+
+EXIT_CODE: 0

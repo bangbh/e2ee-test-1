@@ -1,0 +1,99 @@
+theory SafeMeet_Olm_MLKEM_Binding
+begin
+
+/*
+ * SafeMeet symbolic model A: Olm-ML-KEM Session Binding.
+ *
+ * The authenticated classical Olm session is an explicit trust-boundary fact.
+ * ML-KEM, HKDF, hashing, signatures/bundle verification, and AEAD are idealized.
+ * This model does not inherit or claim Signal PQXDH proofs.
+ */
+
+builtins: hashing
+
+functions:
+  kem_pk/1,
+  kem_ct/2,
+  kem_ss_enc/2,
+  kem_ss_dec/2,
+  hkdf/3,
+  lp/1,
+  ctx4/4,
+  aad6/6,
+  aead_enc/3,
+  aead_dec/3
+
+equations:
+  kem_ss_dec(kem_ct(r, kem_pk(sk)), sk) = kem_ss_enc(r, kem_pk(sk)),
+  aead_dec(aead_enc(m,k,a), k, a) = m
+
+rule Register_Device:
+  [ Fr(~id), Fr(~kem_sk), Fr(~bundle) ]
+  --[ DeviceRegistered($U,$D) ]->
+  [ !Device($U,$D,~id,~kem_sk,kem_pk(~kem_sk),~bundle),
+    !VerifiedBundle($U,$D,~bundle,kem_pk(~kem_sk)) ]
+
+/* vodozemac/Olm security is assumed here and reviewed as a separate boundary. */
+rule Establish_Authenticated_Olm:
+  [ !Device($A,$AD,~aid,~ask,~apk,~ab),
+    !Device($B,$BD,~bid,~bsk,~bpk,~bb),
+    Fr(~sid) ]
+  --[ OlmEstablished($A,$AD,$B,$BD,~sid) ]->
+  [ !OlmSession($A,$AD,$B,$BD,~sid),
+    !OlmSession($B,$BD,$A,$AD,~sid) ]
+
+rule Send_Initial_Binding:
+  let ct  = kem_ct(~r,~bpk)
+      ss  = kem_ss_enc(~r,~bpk)
+      th  = h(ctx4(~sid,~ab,~bb,ct))
+      hs  = hkdf(ss,th,'safemeet-core-olm-mlkem-session-id-v2')
+      ik  = hkdf(ss,th,<'safemeet-core-olm-mlkem-initial-payload-key-v2',lp(hs)>)
+      aad = aad6('safemeet-core-olm-mlkem-initial-payload-aad-v2',hs,~sid,~ab,~bb,ct)
+      env = <'MPQFRAME-V2-InitialHybrid',ct,aead_enc(~m,ik,aad)>
+  in
+  [ !OlmSession($A,$AD,$B,$BD,~sid),
+    !VerifiedBundle($A,$AD,~ab,~apkA),
+    !VerifiedBundle($B,$BD,~bb,~bpk),
+    Fr(~r), Fr(~m), Fr(~once) ]
+  --[ InitialBindingSent($A,$AD,$B,$BD,hs,h(env)),
+      SecretInitial(~m), SecretHybridSession(hs) ]->
+  [ Out(env), ReplayAcceptRight($B,$BD,h(env),~once) ]
+
+rule Receive_Initial_Binding:
+  let ss  = kem_ss_dec(ct,~bsk)
+      th  = h(ctx4(~sid,~ab,~bb,ct))
+      hs  = hkdf(ss,th,'safemeet-core-olm-mlkem-session-id-v2')
+      ik  = hkdf(ss,th,<'safemeet-core-olm-mlkem-initial-payload-key-v2',lp(hs)>)
+      aad = aad6('safemeet-core-olm-mlkem-initial-payload-aad-v2',hs,~sid,~ab,~bb,ct)
+      env = <'MPQFRAME-V2-InitialHybrid',ct,aead_enc(m,ik,aad)>
+  in
+  [ In(env),
+    !OlmSession($B,$BD,$A,$AD,~sid),
+    !VerifiedBundle($A,$AD,~ab,~apkA),
+    !Device($B,$BD,~bid,~bsk,~bpk,~bb),
+    ReplayAcceptRight($B,$BD,h(env),once) ]
+  --[ InitialBindingAccepted($A,$AD,$B,$BD,hs,h(env),m) ]->
+  [ !BoundSession($A,$AD,$B,$BD,hs) ]
+
+rule Compromise_Device:
+  [ !Device($U,$D,~id,~kem_sk,~kem_pk,~bundle) ]
+  --[ DeviceCompromised($U,$D) ]->
+  [ Out(~id), Out(~kem_sk) ]
+
+rule Compromise_Olm_Session:
+  [ !OlmSession($A,$AD,$B,$BD,~sid) ]
+  --[ OlmCompromised($A,$AD,$B,$BD) ]->
+  [ Out(~sid) ]
+
+lemma initial_accept_at_most_once:
+  "All A AD B BD hs eh m1 m2 #i #j.
+     InitialBindingAccepted(A,AD,B,BD,hs,eh,m1)@i
+     & InitialBindingAccepted(A,AD,B,BD,hs,eh,m2)@j
+     ==> #i = #j"
+
+lemma initial_accept_has_send:
+  "All A AD B BD hs eh m #i.
+     InitialBindingAccepted(A,AD,B,BD,hs,eh,m)@i
+     ==> Ex #j. InitialBindingSent(A,AD,B,BD,hs,eh)@j & #j < #i"
+
+end

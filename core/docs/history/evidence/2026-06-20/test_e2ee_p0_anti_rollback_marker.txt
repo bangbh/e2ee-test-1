@@ -1,0 +1,22 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_anti_rollback_marker
+TIMESTAMP: 2026-06-20T23:19:53.7785541+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 9 tests
+test accepts_strictly_increasing_marker ... ok
+test accepts_first_marker_with_state_digest ... ok
+test compare_and_advance_rejects_stale_or_non_increasing_writer ... ok
+test rejects_missing_marker_in_production_validation ... ok
+test marker_is_bound_to_owner_device_domain_and_scope ... ok
+test rejects_equal_marker_with_different_state_digest ... ok
+test compare_and_set_rejects_stale_concurrent_writer ... ok
+test rejects_lower_marker_after_trusted_generation_advances ... ok
+test strong_rollback_store_rejects_generation_only_marker ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running tests\e2ee_p0_anti_rollback_marker.rs (target\debug\deps\e2ee_p0_anti_rollback_marker-67a417c72a3773c5.exe)
+
+EXIT_CODE: 0

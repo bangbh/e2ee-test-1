@@ -1,0 +1,62 @@
+{
+  "name": "canonical-frame-v2-hybrid-envelope",
+  "description": "Canonical MPQFRAME V2 wrapping the structural-version-1 HybridEnvelope payload for SafeMeet Olm-ML-KEM Session Binding.",
+  "schema": "safemeet-canonical-frame-test-vector",
+  "schema_version": 1,
+  "frame": {
+    "magic_ascii": "MPQFRAME",
+    "magic_hex": "4d50514652414d45",
+    "protocol_version": {
+      "name": "V2",
+      "id": 2,
+      "encoding": "u16le",
+      "hex": "0200"
+    },
+    "cipher_suite": {
+      "name": "MlKem768X25519XChaCha20Poly1305HkdfSha256Ed25519Mldsa44",
+      "id": 1,
+      "encoding": "u16le",
+      "hex": "0100"
+    },
+    "frame_type": {
+      "name": "HybridEnvelope",
+      "id": 1,
+      "encoding": "u16le",
+      "hex": "0100"
+    },
+    "reserved": {
+      "value": 0,
+      "encoding": "u16le",
+      "hex": "0000"
+    },
+    "payload_length": {
+      "value": 17,
+      "encoding": "u32le",
+      "hex": "11000000"
+    },
+    "payload": {
+      "description": "Legacy HybridEnvelope payload: version=1, pq_algorithm=MlKem768, pq_ciphertext=[01 02 03], aead_ciphertext=[0a 14 1e 28].",
+      "hex": "010103000000010203040000000a141e28",
+      "decoded": {
+        "version": 1,
+        "pq_algorithm": {
+          "name": "MlKem768",
+          "id": 1
+        },
+        "pq_ciphertext": {
+          "length": 3,
+          "hex": "010203"
+        },
+        "aead_ciphertext": {
+          "length": 4,
+          "hex": "0a141e28"
+        }
+      }
+    }
+  },
+  "encoded_frame": {
+    "length": 37,
+    "hex": "4d50514652414d45020001000100000011000000010103000000010203040000000a141e28",
+    "sha256": "dd17bf54ee2adc1e9af43926abf8ce8e6e660e06c887dcd3e7f512f40158fccf"
+  }
+}

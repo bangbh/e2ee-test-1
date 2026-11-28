@@ -1,0 +1,41 @@
+# GitLab CI template for safe-e2ee-core.
+#
+# This crate currently uses `vodozemac = { path = "../vodozemac" }`.
+# Before enabling this CI file, make sure CI checks out the sibling dependency
+# or converts the dependency to a pinned compatible version.
+
+image: rust:latest
+
+stages:
+  - hygiene
+  - test
+
+variables:
+  CARGO_TERM_COLOR: always
+
+before_script:
+  - rustc --version
+  - cargo --version
+  # If using a submodule/sibling checkout, add that setup here.
+
+release_hygiene:
+  stage: hygiene
+  script:
+    - python3 scripts/ci/check_release_hygiene.py
+    - cargo fmt --check
+
+production_tests:
+  stage: test
+  script:
+    - cargo check --no-default-features --features production
+    - cargo test --no-default-features --features production
+    - cargo test --no-default-features --features production --test phase10_release_hygiene_audit_prep
+
+negative_feature_gates:
+  stage: test
+  script:
+    - '! cargo check --no-default-features --features "production test-support"'
+    - '! cargo check --no-default-features --features "production legacy-migration"'
+    - '! cargo check --no-default-features --features "production kyber-legacy"'
+    - '! cargo check --no-default-features --features "production post-quantum-all"'
+    - '! cargo check --no-default-features --features "production mlkem-rustcrypto"'

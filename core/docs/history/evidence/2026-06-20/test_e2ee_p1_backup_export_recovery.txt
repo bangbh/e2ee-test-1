@@ -1,0 +1,21 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p1_backup_export_recovery
+TIMESTAMP: 2026-06-20T23:19:54.1145576+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 8 tests
+test backup_recovery_key_debug_is_redacted ... ok
+test backup_seal_rejects_records_from_other_owner_or_device ... ok
+test malformed_backup_envelope_bytes_are_rejected ... ok
+test backup_open_rejects_wrong_expected_context ... ok
+test backup_open_rejects_wrong_recovery_key ... ok
+test backup_open_rejects_tampered_ciphertext ... ok
+test backup_roundtrip_preserves_typed_records_without_exposing_debug_secrets ... ok
+test backup_open_rejects_tampered_public_header_aad ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\e2ee_p1_backup_export_recovery.rs (target\debug\deps\e2ee_p1_backup_export_recovery-1abc8e2ec22a5848.exe)
+
+EXIT_CODE: 0

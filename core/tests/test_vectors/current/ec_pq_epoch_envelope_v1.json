@@ -1,0 +1,55 @@
+{
+  "schema": "current_behavior_test_vector",
+  "name": "EcPqEpochEnvelope v1 structural encode/decode",
+  "source_file": "ec_pq_epoch_envelope.rs",
+  "positive": {
+    "without_pq_update": {
+      "version": 1,
+      "message_number": 42,
+      "sender_next_ec_public_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch_id": 7,
+      "epoch_message_index": 3,
+      "pq_update": null,
+      "aead_ciphertext_hex": "deadbeef",
+      "encoded_hex": "012a0000000000000020000000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f070000000000000003000000000000000004000000deadbeef",
+      "expected_decode": "accept"
+    },
+    "with_pq_update": {
+      "version": 1,
+      "message_number": 43,
+      "sender_next_ec_public_key_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "epoch_id": 8,
+      "epoch_message_index": 0,
+      "pq_update": {
+        "epoch_id": 8,
+        "receiver_prekey_id": 2000,
+        "pq_ciphertext_hex": "aabbccddee"
+      },
+      "aead_ciphertext_hex": "0102030405",
+      "encoded_hex": "012b0000000000000020000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f08000000000000000000000000000000010800000000000000d00700000000000005000000aabbccddee050000000102030405",
+      "expected_decode": "accept"
+    }
+  },
+  "negative": [
+    {
+      "case": "bad_version_2",
+      "encoded_hex": "022b0000000000000020000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f08000000000000000000000000000000010800000000000000d00700000000000005000000aabbccddee050000000102030405",
+      "expected": "reject"
+    },
+    {
+      "case": "invalid_pq_update_flag_3",
+      "encoded_hex": "012b0000000000000020000000202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f08000000000000000000000000000000030800000000000000d00700000000000005000000aabbccddee050000000102030405",
+      "expected": "reject"
+    },
+    {
+      "case": "trailing_byte",
+      "encoded_hex": "012a0000000000000020000000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f070000000000000003000000000000000004000000deadbeef00",
+      "expected": "reject"
+    },
+    {
+      "case": "truncated_aead_field",
+      "encoded_hex": "012a0000000000000020000000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f070000000000000003000000000000000004000000deadbe",
+      "expected": "reject"
+    }
+  ]
+}

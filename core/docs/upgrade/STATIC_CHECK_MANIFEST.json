@@ -1,0 +1,24 @@
+{
+  "original_archive": "safe-e2ee-core-production(8).zip",
+  "original_sha256": "d7197e2823f4797f2b3debdee743d90bc2646bf47d34b0fc1a4f8ca108887cc0",
+  "source_file_count_original": 312,
+  "source_file_count_upgraded": 320,
+  "source_changes": [
+    "Cargo.toml exact version pin 0.11.2",
+    "Cargo.lock relocated to docs/history because must be regenerated"
+  ],
+  "new_files": [
+    "README.md",
+    "SECURITY.md",
+    "UPGRADE_README_VODOZEMAC_0_11_2.md",
+    "docs/history/dependency_baseline/Cargo.lock.vodozemac-0.10.0.txt",
+    "docs/upgrade/VODOZEMAC_0_11_2_MIGRATION.md",
+    "scripts/upgrade/prepare_lock_0_11_2.ps1",
+    "scripts/upgrade/run_validation_0_11_2.ps1",
+    "scripts/upgrade/run_validation_0_11_2.sh",
+    "tests/vodozemac_0_11_2_compat.rs"
+  ],
+  "byte_identical_original_files_except_manifest_lock": 310,
+  "compile_status": "NOT_RUN_NO_CARGO",
+  "test_status": "NOT_RUN_NO_CARGO"
+}

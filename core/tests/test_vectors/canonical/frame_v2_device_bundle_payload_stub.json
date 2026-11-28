@@ -1,0 +1,48 @@
+{
+  "name": "canonical-frame-v2-device-public-bundle-payload-stub",
+  "description": "Canonical Frame v2 wrapping a DevicePublicBundle payload stub. This vector tests the global Frame header and payload length encoding only; the payload is intentionally not a parseable DevicePublicBundle.",
+  "schema": "matrix-pq-canonical-frame-test-vector",
+  "schema_version": 1,
+  "frame": {
+    "magic_ascii": "MPQFRAME",
+    "magic_hex": "4d50514652414d45",
+    "protocol_version": {
+      "name": "V2",
+      "id": 2,
+      "encoding": "u16le",
+      "hex": "0200"
+    },
+    "cipher_suite": {
+      "name": "MlKem768X25519XChaCha20Poly1305HkdfSha256Ed25519Mldsa44",
+      "id": 1,
+      "encoding": "u16le",
+      "hex": "0100"
+    },
+    "frame_type": {
+      "name": "DevicePublicBundle",
+      "id": 4,
+      "encoding": "u16le",
+      "hex": "0400"
+    },
+    "reserved": {
+      "value": 0,
+      "encoding": "u16le",
+      "hex": "0000"
+    },
+    "payload_length": {
+      "value": 6,
+      "encoding": "u32le",
+      "hex": "06000000"
+    },
+    "payload": {
+      "description": "ASCII bytes for 'bundle'. This is a payload stub, not a valid DevicePublicBundle.",
+      "ascii": "bundle",
+      "hex": "62756e646c65"
+    }
+  },
+  "encoded_frame": {
+    "length": 26,
+    "hex": "4d50514652414d4502000100040000000600000062756e646c65",
+    "sha256": "e249c70272d6c46681ae464110ef8b6335264af8760b8b013628182b7871e01d"
+  }
+}

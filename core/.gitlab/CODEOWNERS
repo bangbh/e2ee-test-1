@@ -1,0 +1,15 @@
+# Require explicit review for crypto-sensitive areas.
+/src/protocol/protocol_frame.rs @security-team
+/src/runtime/e2ee_policy.rs @security-team
+/src/identity/device_bundle.rs @security-team
+/src/identity/identity_verification.rs @security-team
+/src/session/hybrid_olm_mlkem.rs @security-team
+/src/ratchet/ec_pq_epoch_ratchet.rs @security-team
+/src/state/replay_protection.rs @security-team
+/src/state/e2ee_secret_store.rs @security-team
+/src/state/e2ee_state_transaction.rs @security-team
+/src/group/room_key_distribution.rs @security-team
+/src/group/room_group_policy.rs @security-team
+/src/backup/backup_envelope.rs @security-team
+/src/runtime/production.rs @security-team
+/Cargo.toml @security-team

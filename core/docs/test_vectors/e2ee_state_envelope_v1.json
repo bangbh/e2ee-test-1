@@ -1,0 +1,15 @@
+{
+  "name": "p3_versioned_state_envelope_v1_verified_room_state",
+  "format": "MPQSTATE v1",
+  "context": {
+    "owner_user_id": "@alice:example.org",
+    "owner_device_id": "ALICE_PHONE",
+    "record_type": "verified_room_state",
+    "record_id": "room/!p3:example.org/verified_state",
+    "record_version": 7,
+    "rollback_generation": 42
+  },
+  "payload_utf8": "serialized verified room state v7",
+  "payload_sha256": "cf10eb34012329c55166053505143c2a553ae8d64c527c78cda6f93a7a0532cb",
+  "envelope_hex": "4d5051535441544501001200000040616c6963653a6578616d706c652e6f72670b000000414c4943455f50484f4e451300000076657269666965645f726f6f6d5f737461746523000000726f6f6d2f2170333a6578616d706c652e6f72672f76657269666965645f737461746507000000000000002a00000000000000cf10eb34012329c55166053505143c2a553ae8d64c527c78cda6f93a7a0532cb2100000073657269616c697a656420766572696669656420726f6f6d207374617465207637"
+}

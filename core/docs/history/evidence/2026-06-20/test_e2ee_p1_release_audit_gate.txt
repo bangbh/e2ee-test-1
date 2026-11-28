@@ -1,0 +1,17 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p1_release_audit_gate
+TIMESTAMP: 2026-06-20T23:19:55.1675565+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 4 tests
+test p1_release_gate_forbidden_patterns_are_covered ... ok
+test p1_security_docs_are_present ... ok
+test p1_security_docs_do_not_contain_placeholder_markers ... ok
+test p1_runtime_or_secret_artifacts_are_not_committed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running tests\e2ee_p1_release_audit_gate.rs (target\debug\deps\e2ee_p1_release_audit_gate-bc6a46d2bbced507.exe)
+
+EXIT_CODE: 0

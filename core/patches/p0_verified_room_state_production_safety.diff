@@ -1,0 +1,645 @@
+--- e2ee_p0_build/src/lib.rs	2026-06-13 14:39:06.000000000 +0000
++++ e2ee_p0_work/src/lib.rs	2026-06-13 07:59:58.401787261 +0000
+@@ -22,6 +22,8 @@
+ compile_error!("production build requires the mlkem-pqcrypto backend");
+ 
+ pub mod e2ee_secret_store;
++
++#[cfg(any(feature = "post-quantum", feature = "mlkem-pqcrypto"))]
+ pub mod verified_room_state;
+ 
+ #[cfg(any(feature = "post-quantum", feature = "mlkem-pqcrypto"))]
+--- e2ee_p0_build/src/room_group_policy.rs	2026-06-08 00:39:32.000000000 +0000
++++ e2ee_p0_work/src/room_group_policy.rs	2026-06-13 08:00:23.368279491 +0000
+@@ -97,6 +97,11 @@
+     pub current_room_epoch: u64,
+     pub member_epoch: u64,
+     pub current_member_epoch: u64,
++    /// Optional verified room-state hash. Compatibility callers may leave this
++    /// as `None`; production-safe callers should derive it from
++    /// `VerifiedRoomState::state_hash()` so room-key events are bound to the
++    /// exact signed membership state head, not only to numeric epochs.
++    pub room_state_hash: Option<[u8; 32]>,
+     pub recipient_is_room_member: bool,
+ }
+ 
+@@ -127,6 +132,7 @@
+             current_room_epoch,
+             member_epoch,
+             current_member_epoch,
++            room_state_hash: None,
+             recipient_is_room_member,
+         }
+     }
+@@ -155,6 +161,12 @@
+             recipient_is_room_member,
+         )
+     }
++
++    #[must_use]
++    pub fn with_room_state_hash(mut self, room_state_hash: [u8; 32]) -> Self {
++        self.room_state_hash = Some(room_state_hash);
++        self
++    }
+ }
+ 
+ /// Caller-supplied receive context for installing a room key.
+@@ -174,6 +186,11 @@
+     pub current_room_epoch: u64,
+     pub member_epoch: u64,
+     pub current_member_epoch: u64,
++    /// Optional verified room-state hash expected by the receiver.
++    /// When present, inbound epoch-bound room-key events must carry the same
++    /// hash. Compatibility callers may leave it as `None`; verified production
++    /// paths should set it from `VerifiedRoomState::state_hash()`.
++    pub current_room_state_hash: Option<[u8; 32]>,
+     pub sender_is_room_member: bool,
+     pub recipient_is_room_member: bool,
+     pub sender_device_is_allowed: bool,
+@@ -208,6 +225,7 @@
+             current_room_epoch,
+             member_epoch,
+             current_member_epoch,
++            current_room_state_hash: None,
+             sender_is_room_member,
+             recipient_is_room_member,
+             sender_device_is_allowed,
+@@ -239,6 +257,28 @@
+             sender_device_is_allowed,
+         )
+     }
++
++    #[must_use]
++    pub fn from_epoch_bound_event_with_state_hash(
++        event: &EpochBoundEncryptedRoomKeyForDevice,
++        current_room_epoch: u64,
++        current_member_epoch: u64,
++        current_room_state_hash: [u8; 32],
++        sender_is_room_member: bool,
++        recipient_is_room_member: bool,
++        sender_device_is_allowed: bool,
++    ) -> Self {
++        let mut context = Self::from_epoch_bound_event(
++            event,
++            current_room_epoch,
++            current_member_epoch,
++            sender_is_room_member,
++            recipient_is_room_member,
++            sender_device_is_allowed,
++        );
++        context.current_room_state_hash = Some(current_room_state_hash);
++        context
++    }
+ }
+ 
+ /// Caller-supplied policy context for decrypting an already installed room
+@@ -426,6 +466,11 @@
+     pub encrypted: EncryptedRoomKeyForDevice,
+     pub room_epoch: u64,
+     pub member_epoch: u64,
++    /// Hash of the verified room-state head used when this room key was
++    /// produced. The all-zero value is reserved for legacy/manual callers that
++    /// do not bind room keys to `VerifiedRoomState`; production-safe wrappers
++    /// always set a real hash and receivers verify it.
++    pub room_state_hash: [u8; 32],
+ }
+ 
+ /// Check room-key sharing policy without producing ciphertext.
+@@ -557,6 +602,7 @@
+         encrypted,
+         room_epoch: context.room_epoch,
+         member_epoch: context.member_epoch,
++        room_state_hash: context.room_state_hash.unwrap_or([0u8; 32]),
+     })
+ }
+ 
+@@ -604,6 +650,14 @@
+         );
+     }
+ 
++    if let Some(expected_room_state_hash) = context.current_room_state_hash {
++        if encrypted.room_state_hash != expected_room_state_hash {
++            bail!(
++                "room-key receive withheld: verified room-state hash mismatch"
++            );
++        }
++    }
++
+     if encrypted.encrypted.room_id != context.room_id {
+         bail!(
+             "room-key receive withheld: {}",
+--- e2ee_p0_build/src/verified_room_state.rs	2026-06-13 07:40:32.000000000 +0000
++++ e2ee_p0_work/src/verified_room_state.rs	2026-06-13 08:01:17.566818038 +0000
+@@ -21,14 +21,18 @@
+ use anyhow::{anyhow, bail, Context, Result};
+ use sha2::{Digest, Sha256};
+ 
+-use crate::device_bundle::ExpectedDeviceIdentity;
++use crate::device_bundle::{DevicePublicBundle, ExpectedDeviceIdentity};
+ use crate::mldsa_identity::{verify_detached as verify_mldsa_detached, MLDSAIdentityKeyPair};
+ use crate::protocol_encoding::{
+     append_bytes, append_string, append_u64_le, append_u8, ProtocolEncodingResult,
+ };
+-use crate::room_group_policy::{EpochBoundEncryptedRoomKeyForDevice, RoomKeyShareContext};
++use crate::room_group_policy::{
++    EpochBoundEncryptedRoomKeyForDevice, RoomKeyReceiveContext, RoomKeyShareContext,
++    RoomMessageReceiveContext, RoomOutboundEncryptContext,
++};
+ use crate::room_key_distribution::EncryptedRoomKeyForDevice;
+-use crate::room_session::RoomKeyPayload;
++use crate::room_session::{RoomKeyPayload, RoomMessageEnvelope, RoomOutboundSession};
++use crate::trust_store::{RoomKeySharingPolicy, TrustStore};
+ 
+ const ROOM_STATE_EVENT_DOMAIN: &[u8] = b"safe-e2ee-verified-room-state-event-v1";
+ 
+@@ -156,6 +160,41 @@
+         );
+     }
+ 
++    /// Add a room-state signer only after the device bundle is bound to the
++    /// caller-supplied expected user/device and the local trust-store policy
++    /// allows that device to receive room keys.
++    ///
++    /// This is the production-safe signer-registration path. It prevents an app
++    /// from accidentally populating `TrustedRoomSigners` from an untrusted
++    /// server-provided public key.
++    pub fn add_trusted_device_from_bundle(
++        &mut self,
++        trust_store: &TrustStore,
++        trust_policy: RoomKeySharingPolicy,
++        expected: ExpectedDeviceIdentity<'_>,
++        bundle: &DevicePublicBundle,
++    ) -> Result<()> {
++        bundle.verify_expected(expected)?;
++        trust_store.ensure_expected_device_can_receive_room_key_with_policy(expected, trust_policy)?;
++        self.add_verified_device(expected, bundle.mldsa_identity_public_key_bytes.clone());
++        Ok(())
++    }
++
++    /// Strict convenience wrapper for rooms that require explicit verification.
++    pub fn add_verified_device_from_bundle(
++        &mut self,
++        trust_store: &TrustStore,
++        expected: ExpectedDeviceIdentity<'_>,
++        bundle: &DevicePublicBundle,
++    ) -> Result<()> {
++        self.add_trusted_device_from_bundle(
++            trust_store,
++            RoomKeySharingPolicy::RequireVerified,
++            expected,
++            bundle,
++        )
++    }
++
+     #[must_use]
+     pub fn contains_device(&self, expected: ExpectedDeviceIdentity<'_>) -> bool {
+         self.mldsa_public_keys
+@@ -356,6 +395,90 @@
+             self.member_epoch,
+             self.member_epoch,
+             true,
++        )
++        .with_room_state_hash(self.state_hash()))
++    }
++
++    /// Build a receiver-side policy context from verified membership state.
++    ///
++    /// This is the receiver analogue of `build_room_key_share_context`: callers
++    /// should prefer this over manually constructing `RoomKeyReceiveContext` in
++    /// production paths. It binds the encrypted room-key event to the exact
++    /// verified room-state hash.
++    pub fn build_room_key_receive_context(
++        &self,
++        event: &EpochBoundEncryptedRoomKeyForDevice,
++        local_recipient: ExpectedDeviceIdentity<'_>,
++    ) -> Result<RoomKeyReceiveContext> {
++        self.ensure_can_accept_epoch_bound_room_key(event, local_recipient)?;
++
++        Ok(RoomKeyReceiveContext::from_epoch_bound_event_with_state_hash(
++            event,
++            self.room_epoch,
++            self.member_epoch,
++            self.state_hash(),
++            true,
++            true,
++            true,
++        ))
++    }
++
++    /// Build a room-message receive policy context from verified membership
++    /// state. The caller still supplies whether the installed session is
++    /// locally allowed/non-retired, because session storage is outside this
++    /// minimal membership module.
++    pub fn build_room_message_receive_context(
++        &self,
++        envelope: &RoomMessageEnvelope,
++        session_is_allowed: bool,
++    ) -> Result<RoomMessageReceiveContext> {
++        if envelope.room_id != self.room_id {
++            bail!("room-message envelope is for a different room");
++        }
++
++        let sender = ExpectedDeviceIdentity::new(&envelope.sender_user_id, &envelope.sender_device_id);
++        if !self.is_active_member_device(sender) {
++            bail!("room-message sender is not an active verified room member");
++        }
++
++        Ok(RoomMessageReceiveContext::from_envelope(
++            envelope,
++            self.room_epoch,
++            self.room_epoch,
++            self.member_epoch,
++            self.member_epoch,
++            true,
++            true,
++            session_is_allowed,
++        ))
++    }
++
++    /// Build a room-message outbound encryption policy context from verified
++    /// membership state. The caller still supplies whether the outbound session
++    /// is active/non-retired.
++    pub fn build_room_outbound_encrypt_context(
++        &self,
++        session: &RoomOutboundSession,
++        session_is_active: bool,
++    ) -> Result<RoomOutboundEncryptContext> {
++        if session.room_id != self.room_id {
++            bail!("room outbound session is for a different room");
++        }
++
++        let sender = ExpectedDeviceIdentity::new(&session.sender_user_id, &session.sender_device_id);
++        if !self.is_active_member_device(sender) {
++            bail!("room outbound sender is not an active verified room member");
++        }
++
++        Ok(RoomOutboundEncryptContext::from_outbound_session(
++            session,
++            self.room_epoch,
++            self.room_epoch,
++            self.member_epoch,
++            self.member_epoch,
++            true,
++            true,
++            session_is_active,
+         ))
+     }
+ 
+@@ -366,6 +489,10 @@
+         event: &EpochBoundEncryptedRoomKeyForDevice,
+         local_recipient: ExpectedDeviceIdentity<'_>,
+     ) -> Result<()> {
++        if event.room_state_hash != self.state_hash() {
++            bail!("epoch-bound room-key event room_state_hash does not match verified room state");
++        }
++
+         self.ensure_can_accept_encrypted_room_key(
+             &event.encrypted,
+             local_recipient,
+--- e2ee_p0_build/src/production.rs	2026-06-08 00:39:32.000000000 +0000
++++ e2ee_p0_work/src/production.rs	2026-06-13 08:02:07.483421767 +0000
+@@ -48,6 +48,7 @@
+     RoomInboundSession, RoomKeyPayload, RoomMessageEnvelope, RoomOutboundSession,
+ };
+ use crate::trust_store::{RoomKeySharingPolicy, TrustStore};
++use crate::verified_room_state::VerifiedRoomState;
+ 
+ #[derive(Debug, Clone, Copy, Default)]
+ #[must_use = "ProductionE2eeContext should be used to access production-safe E2EE APIs"]
+@@ -337,12 +338,12 @@
+         )
+     }
+ 
+-    /// Phase 6 room/group-key sender.
++    /// Phase 6 room/group-key sender with caller-supplied context.
+     ///
+-    /// This is the preferred production room-key API after Phase 6. It keeps
+-    /// the Phase 5 trust-store gate and additionally binds the share to the
+-    /// caller-supplied room epoch, member epoch, current membership state,
+-    /// sender identity, recipient identity, and PQ transport status.
++    /// Compatibility/advanced API: this still accepts a manual
++    /// `RoomKeyShareContext`. New production integrations should prefer
++    /// `seal_room_key_for_verified_room_member(...)`, which derives this
++    /// context from `VerifiedRoomState` instead of trusting app/server booleans.
+     pub fn seal_room_key_for_room_epoch<T: OneToOneRoomKeyTransport>(
+         self,
+         trust_store: &TrustStore,
+@@ -363,6 +364,36 @@
+         )
+     }
+ 
++    /// Production-safe verified room-key sender.
++    ///
++    /// This is the preferred API for group rooms. The membership decision and
++    /// room/member epochs are derived from `VerifiedRoomState`, and the
++    /// resulting epoch-bound room-key event is also bound to
++    /// `VerifiedRoomState::state_hash()`. A malicious server cannot make this
++    /// wrapper share a room key merely by claiming that a recipient is a member.
++    #[allow(clippy::too_many_arguments)]
++    pub fn seal_room_key_for_verified_room_member<T: OneToOneRoomKeyTransport>(
++        self,
++        trust_store: &TrustStore,
++        trust_policy: RoomKeySharingPolicy,
++        verified_room_state: &VerifiedRoomState,
++        transport: &mut T,
++        room_key: &RoomKeyPayload,
++        recipient_expected: ExpectedDeviceIdentity<'_>,
++    ) -> Result<EpochBoundEncryptedRoomKeyForDevice> {
++        let context = verified_room_state.build_room_key_share_context(room_key, recipient_expected)?;
++
++        seal_room_key_for_room_epoch(
++            self.policy(),
++            trust_store,
++            trust_policy,
++            transport,
++            room_key,
++            recipient_expected,
++            &context,
++        )
++    }
++
+     pub fn open_room_key_from_device<T: OneToOneRoomKeyTransport>(
+         self,
+         transport: &mut T,
+@@ -410,12 +441,12 @@
+         Ok(inbound)
+     }
+ 
+-    /// Group Core Upgrade G1: inbound room-key receive policy.
++    /// Group Core Upgrade G1: inbound room-key receive policy with manual context.
+     ///
+-    /// The app/server layer supplies the membership/device/epoch facts in
+-    /// `RoomKeyReceiveContext`; the E2EE core enforces them fail-closed before
+-    /// it opens and installs the room key. Replay protection is applied to the
+-    /// encrypted room-key event before and after authentication.
++    /// Compatibility/advanced API: new production integrations should prefer
++    /// `open_room_key_for_verified_room_state(...)`, which derives the receive
++    /// context and room-state hash from `VerifiedRoomState`. Replay protection
++    /// is applied to the encrypted room-key event before and after authentication.
+     pub fn open_room_key_for_room_epoch<T: OneToOneRoomKeyTransport>(
+         self,
+         transport: &mut T,
+@@ -433,6 +464,32 @@
+         Ok(inbound)
+     }
+ 
++    /// Production-safe verified room-key receiver.
++    ///
++    /// This wrapper derives `RoomKeyReceiveContext` from `VerifiedRoomState`,
++    /// verifies sender/recipient membership and `room_state_hash`, applies room
++    /// key replay protection, and only then opens the encrypted room key.
++    pub fn open_room_key_for_verified_room_state<T: OneToOneRoomKeyTransport>(
++        self,
++        transport: &mut T,
++        replay: &mut ReplayProtectionState,
++        verified_room_state: &VerifiedRoomState,
++        encrypted: &EpochBoundEncryptedRoomKeyForDevice,
++        local_recipient: ExpectedDeviceIdentity<'_>,
++    ) -> Result<RoomInboundSession> {
++        replay.reject_if_seen_room_key_event(&encrypted.encrypted)?;
++
++        let context =
++            verified_room_state.build_room_key_receive_context(encrypted, local_recipient)?;
++
++        let inbound =
++            group_open_room_key_for_room_epoch(self.policy(), transport, encrypted, &context)?;
++
++        replay.record_room_key_event(&encrypted.encrypted)?;
++
++        Ok(inbound)
++    }
++
+     /// Group Core Upgrade G2: room-message receive policy.
+     ///
+     /// This does not replace server membership logic. The caller supplies the
+@@ -447,6 +504,22 @@
+         group_decrypt_room_message_with_policy(session, envelope, context)
+     }
+ 
++    /// Production-safe verified room-message receiver.
++    ///
++    /// The sender membership/device checks are derived from `VerifiedRoomState`;
++    /// the caller supplies only the local session-retirement decision.
++    pub fn decrypt_room_message_for_verified_room_state(
++        self,
++        session: &mut RoomInboundSession,
++        envelope: &RoomMessageEnvelope,
++        verified_room_state: &VerifiedRoomState,
++        session_is_allowed: bool,
++    ) -> Result<Vec<u8>> {
++        let context = verified_room_state
++            .build_room_message_receive_context(envelope, session_is_allowed)?;
++        group_decrypt_room_message_with_policy(session, envelope, &context)
++    }
++
+     /// Group Core Upgrade G4: outbound session retirement guard.
+     ///
+     /// Use this production wrapper when the app has room/member epoch or
+@@ -461,6 +534,22 @@
+         group_encrypt_room_message_with_policy(session, plaintext, context)
+     }
+ 
++    /// Production-safe verified room-message sender.
++    ///
++    /// The sender membership/device checks are derived from `VerifiedRoomState`;
++    /// the caller supplies only the local session-active/non-retired decision.
++    pub fn encrypt_room_message_for_verified_room_state(
++        self,
++        session: &mut RoomOutboundSession,
++        plaintext: &[u8],
++        verified_room_state: &VerifiedRoomState,
++        session_is_active: bool,
++    ) -> Result<RoomMessageEnvelope> {
++        let context = verified_room_state
++            .build_room_outbound_encrypt_context(session, session_is_active)?;
++        group_encrypt_room_message_with_policy(session, plaintext, &context)
++    }
++
+     /// Group Core Upgrade G5: fail closed for room-key request unless a full
+     /// policy is implemented by the E2EE core.
+     pub fn reject_room_key_request_unsupported(self) -> Result<()> {
+@@ -502,13 +591,29 @@
+     pub use crate::pq::PQKeyPair;
+     pub use crate::replay_protection::ReplayProtectionState;
+     pub use crate::room_group_policy::{
+-        EpochBoundEncryptedRoomKeyForDevice, RoomKeyReceiveContext, RoomKeyShareContext,
+-        RoomKeyShareDecision, RoomKeyWithheldReason, RoomMessageReceiveContext,
+-        RoomOutboundEncryptContext,
++        EpochBoundEncryptedRoomKeyForDevice, RoomKeyShareDecision, RoomKeyWithheldReason,
+     };
+     pub use crate::room_key_distribution::{EncryptedRoomKeyForDevice, OneToOneRoomKeyTransport};
+     pub use crate::room_session::{
+         RoomInboundSession, RoomKeyPayload, RoomMessageEnvelope, RoomOutboundSession,
+     };
+     pub use crate::trust_store::{RoomKeySharingPolicy, TrustStore, VerificationState};
++    pub use crate::verified_room_state::{
++        sign_room_state_event, unsigned_invite_event, unsigned_join_event,
++        unsigned_kick_event, unsigned_leave_event, unsigned_room_create_event,
++        SignedRoomStateEvent, TrustedRoomSigners, UnsignedRoomStateEvent,
++        VerifiedDeviceMembershipState, VerifiedMemberState, VerifiedRoomState,
++    };
++}
++
++/// Advanced production imports for low-level integrations and compatibility
++/// tests. New application code should prefer `production::prelude` plus
++/// `ProductionE2eeContext` verified-state wrappers.
++pub mod advanced {
++    pub use super::ProductionE2eeContext;
++    pub use crate::room_group_policy::{
++        EpochBoundEncryptedRoomKeyForDevice, RoomKeyReceiveContext, RoomKeyShareContext,
++        RoomKeyShareDecision, RoomKeyWithheldReason, RoomMessageReceiveContext,
++        RoomOutboundEncryptContext,
++    };
+ }
+--- /dev/null	2026-06-13 07:36:02.566209962 +0000
++++ e2ee_p0_work/tests/e2ee_p0_verified_room_state_production_wrappers.rs	2026-06-13 08:03:14.441746679 +0000
+@@ -0,0 +1,149 @@
++#![cfg(feature = "mlkem-pqcrypto")]
++
++mod common;
++use common::e2ee_test_world::*;
++
++use safe_e2ee_core::verified_room_state::*;
++
++fn create_joined_alice_bob_room(
++    alice_key: &MLDSAIdentityKeyPair,
++    bob_key: &MLDSAIdentityKeyPair,
++    room_id: &str,
++) -> Result<VerifiedRoomState> {
++    let mut signers = TrustedRoomSigners::new();
++    signers.add_verified_device(
++        ExpectedDeviceIdentity::new(ALICE_USER_ID, ALICE_DEVICE_ID),
++        alice_key.public_key_bytes(),
++    );
++    signers.add_verified_device(
++        ExpectedDeviceIdentity::new(BOB_USER_ID, BOB_DEVICE_ID),
++        bob_key.public_key_bytes(),
++    );
++
++    let create = sign_room_state_event(
++        unsigned_room_create_event(room_id, "$create", ALICE_USER_ID, ALICE_DEVICE_ID),
++        alice_key,
++    )?;
++    let mut state = VerifiedRoomState::from_create_event(&signers, &create)?;
++
++    let invite = sign_room_state_event(
++        unsigned_invite_event(
++            room_id,
++            "$invite-bob",
++            state.last_event_id(),
++            ALICE_USER_ID,
++            ALICE_DEVICE_ID,
++            BOB_USER_ID,
++            BOB_DEVICE_ID,
++            state.room_epoch(),
++            state.member_epoch() + 1,
++        ),
++        alice_key,
++    )?;
++    state.apply_event(&signers, &invite)?;
++
++    let join = sign_room_state_event(
++        unsigned_join_event(
++            room_id,
++            "$join-bob",
++            state.last_event_id(),
++            BOB_USER_ID,
++            BOB_DEVICE_ID,
++            state.room_epoch(),
++            state.member_epoch() + 1,
++        ),
++        bob_key,
++    )?;
++    state.apply_event(&signers, &join)?;
++
++    Ok(state)
++}
++
++#[test]
++fn production_verified_wrappers_bind_room_key_to_verified_room_state_hash() -> Result<()> {
++    let world = AliceBobWorld::setup()?;
++    let trust_owner = TestOwner::new("verified-room-state-prod-wrapper-trust");
++    let runtime = RuntimeDir::new("verified-room-state-prod-wrapper-replay");
++
++    let expected_bob = ExpectedDeviceIdentity::new(BOB_USER_ID, BOB_DEVICE_ID);
++    let mut trust_store = TrustStore::load(trust_owner.as_str())?;
++    trust_store.verify_or_pin_expected_bundle(expected_bob, &world.bob_bundle)?;
++    trust_store.mark_expected_device_verified(expected_bob)?;
++
++    let alice_key = MLDSAIdentityKeyPair::new();
++    let bob_key = MLDSAIdentityKeyPair::new();
++    let room_id = "!verified-prod-wrapper:example.org";
++    let verified_state = create_joined_alice_bob_room(&alice_key, &bob_key, room_id)?;
++
++    let mut outbound = RoomOutboundSession::new(room_id, ALICE_USER_ID, ALICE_DEVICE_ID);
++    let room_key = outbound.room_key_payload();
++
++    let mut transport = TestRoomKeyTransport::pq();
++    let encrypted = world.e2ee.seal_room_key_for_verified_room_member(
++        &trust_store,
++        RoomKeySharingPolicy::RequireVerified,
++        &verified_state,
++        &mut transport,
++        &room_key,
++        expected_bob,
++    )?;
++
++    assert_eq!(encrypted.room_state_hash, verified_state.state_hash());
++    assert_ne!(encrypted.room_state_hash, [0u8; 32]);
++
++    let mut transport = TestRoomKeyTransport::pq();
++    let mut replay = ReplayProtectionState::load_from_path(
++        "verified-prod-wrapper-open",
++        runtime.replay_path("verified-prod-wrapper-open"),
++    )?;
++    let mut inbound = world.e2ee.open_room_key_for_verified_room_state(
++        &mut transport,
++        &mut replay,
++        &verified_state,
++        &encrypted,
++        expected_bob,
++    )?;
++
++    assert_eq!(inbound.room_id, room_id);
++    assert_eq!(inbound.session_id, room_key.session_id);
++    assert_eq!(inbound.sender_user_id, ALICE_USER_ID);
++    assert_eq!(inbound.sender_device_id, ALICE_DEVICE_ID);
++
++    let mut tampered = encrypted.clone();
++    tampered.room_state_hash[0] ^= 0x80;
++
++    let mut transport = TestRoomKeyTransport::pq();
++    let mut replay = ReplayProtectionState::load_from_path(
++        "verified-prod-wrapper-tampered-open",
++        runtime.replay_path("verified-prod-wrapper-tampered-open"),
++    )?;
++    assert!(world
++        .e2ee
++        .open_room_key_for_verified_room_state(
++            &mut transport,
++            &mut replay,
++            &verified_state,
++            &tampered,
++            expected_bob,
++        )
++        .is_err());
++
++    let envelope = world.e2ee.encrypt_room_message_for_verified_room_state(
++        &mut outbound,
++        b"hello via verified-state wrapper",
++        &verified_state,
++        true,
++    )?;
++
++    let plaintext = world.e2ee.decrypt_room_message_for_verified_room_state(
++        &mut inbound,
++        &envelope,
++        &verified_state,
++        true,
++    )?;
++    assert_eq!(plaintext, b"hello via verified-state wrapper");
++
++    drop(trust_store);
++    drop(trust_owner);
++    Ok(())
++}

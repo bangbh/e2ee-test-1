@@ -1,0 +1,23 @@
+{
+  "schema": "current_behavior_test_vector",
+  "name": "Room session current KDF/AAD behavior",
+  "source_file": "room_session.rs",
+  "inputs": {
+    "room_id": "!room:example.org",
+    "session_id_for_message_kdf": "session-current-v1",
+    "sender_user_id": "@alice:example.org",
+    "sender_device_id": "ALICE_DEVICE",
+    "chain_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "message_index": 0
+  },
+  "outputs": {
+    "derived_session_id_from_chain_key_hex": "3e64d574d0bfe454022e43a253c44dbdfcde7135f18fa86a385b1d5ef38fa5b7",
+    "room_salt_hex": "556b03606a9426b68d6d3dd995893c2056d0142ce49ebbe1d3b1fad621f4319c",
+    "message_key_info_hex": "2d0000006d61747269782d766f646f7a656d61632d726f6f6d2d6d6573736167652d6b65792d6d6c6b656d3736382d7631080000000000000000000000",
+    "message_key_hex": "2bea369a2f187d6935a3e5507b153607eef111696f213593b33258a557dc151e",
+    "next_chain_key_info_hex": "300000006d61747269782d766f646f7a656d61632d726f6f6d2d6e6578742d636861696e2d6b65792d6d6c6b656d3736382d7631080000000000000000000000",
+    "next_chain_key_hex": "ffdf2fa9518d48f570a4b896f99097a3942c3aba98f87909ee9b0b47738ee4e3",
+    "message_aad_hex": "6d61747269782d766f646f7a656d61632d726f6f6d2d6d6573736167652d6161642d6d6c6b656d3736382d76311100000021726f6f6d3a6578616d706c652e6f72671200000073657373696f6e2d63757272656e742d76311200000040616c6963653a6578616d706c652e6f72670c000000414c4943455f4445564943450000000000000000"
+  },
+  "note": "session_id_for_message_kdf is the explicit test input. derived_session_id_from_chain_key_hex shows RoomOutboundSession::new derivation for the same chain key even though production generation uses random chain_key."
+}

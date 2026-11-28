@@ -1,0 +1,16 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_alice_bob_full_system_flow
+TIMESTAMP: 2026-06-20T23:19:41.1397671+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 3 tests
+test tampered_sparse_triple_ciphertext_and_commit_failure_are_rejected ... ok
+test server_key_substitution_tofu_replacement_and_revoked_device_attacks_are_rejected ... ok
+test alice_and_bob_create_keys_handshake_chat_async_room_and_replay_flow ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests\e2ee_alice_bob_full_system_flow.rs (target\debug\deps\e2ee_alice_bob_full_system_flow-8c71c99f2d49e2bd.exe)
+
+EXIT_CODE: 0

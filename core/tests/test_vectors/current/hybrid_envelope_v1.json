@@ -1,0 +1,54 @@
+{
+  "schema": "current_behavior_test_vector",
+  "name": "HybridEnvelope structural v1 for SafeMeet Olm-ML-KEM Session Binding",
+  "source_file": "hybrid_envelope.rs",
+  "positive": {
+    "mlkem768": {
+      "version": 1,
+      "pq_algorithm": {
+        "id": 1,
+        "name": "MlKem768"
+      },
+      "pq_ciphertext_hex": "0102030405",
+      "aead_ciphertext_hex": "0a141e28323c",
+      "encoded_hex": "0101050000000102030405060000000a141e28323c",
+      "expected_decode": "accept"
+    },
+    "kyber512_parser_accepted": {
+      "version": 1,
+      "pq_algorithm": {
+        "id": 2,
+        "name": "Kyber512"
+      },
+      "pq_ciphertext_hex": "0102030405",
+      "aead_ciphertext_hex": "0a141e28323c",
+      "encoded_hex": "0102050000000102030405060000000a141e28323c",
+      "expected_decode": "accept",
+      "note": "Current parser accepts algorithm id 2, but new_kyber512() writes id 1 and main open path uses ML-KEM."
+    },
+    "new_kyber512_alias_expected_encoded_hex": "0101050000000102030405060000000a141e28323c"
+  },
+  "negative": [
+    {
+      "case": "bad_version_99",
+      "encoded_hex": "6301050000000102030405060000000a141e28323c",
+      "expected": "reject"
+    },
+    {
+      "case": "bad_algorithm_99",
+      "encoded_hex": "0163050000000102030405060000000a141e28323c",
+      "expected": "reject"
+    },
+    {
+      "case": "trailing_byte_length_mismatch",
+      "encoded_hex": "0101050000000102030405060000000a141e28323c00",
+      "expected": "reject"
+    },
+    {
+      "case": "pq_len_claims_6_but_only_5_before_aead_len",
+      "encoded_hex": "0101060000000102030405060000000a141e28323c",
+      "expected": "reject"
+    }
+  ],
+  "note": "Structural payload remains version 1. Current production canonical framing for this object is MPQFRAME V2; V1 outer framing belongs to the superseded pre-rename profile."
+}

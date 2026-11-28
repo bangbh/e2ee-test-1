@@ -1,0 +1,19 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p1_identity_evidence_kt_cross_signing
+TIMESTAMP: 2026-06-20T23:19:54.4295566+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 6 tests
+test key_transparency_fresh_subject_bound_proof_satisfies_strict_requirement ... ok
+test safety_number_cannot_satisfy_cross_signing_or_kt_requirement ... ok
+test existing_verified_identity_cannot_be_silently_downgraded_to_tofu ... ok
+test terminal_trust_state_rejects_even_valid_key_transparency_evidence ... ok
+test kt_and_cross_signing_reject_subject_or_fingerprint_substitution ... ok
+test key_transparency_rejects_stale_unknown_or_incomplete_proofs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running tests\e2ee_p1_identity_evidence_kt_cross_signing.rs (target\debug\deps\e2ee_p1_identity_evidence_kt_cross_signing-98d14cd354c6bbd7.exe)
+
+EXIT_CODE: 0

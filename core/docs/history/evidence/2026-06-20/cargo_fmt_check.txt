@@ -1,0 +1,6 @@
+COMMAND: cargo fmt --check
+TIMESTAMP: 2026-06-20T23:16:47.9282844+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+EXIT_CODE: 0

@@ -1,0 +1,97 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261110105707
+Username: DESKTOP-JAO4A53\admin
+RunAs User: DESKTOP-JAO4A53\admin
+Configuration Name: 
+Machine: DESKTOP-JAO4A53 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\upgrade\run_validation_0_11_2.ps1
+Process ID: 24784
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Resolving dependencies for pinned vodozemac =0.11.2...
+
+
+vodozemac v0.11.2
+ΓööΓöÇΓöÇ safe-e2ee-core v0.1.1 (C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production-10-11)
+Cargo.lock generated and pinned dependency verified.
+
+== cargo check --locked --no-default-features --features mlkem-pqcrypto --examples ==
+
+
+== cargo test --locked --no-default-features --features mlkem-pqcrypto --all-targets ==
+
+
+== cargo test --locked --no-default-features --features mlkem-pqcrypto --release --all-targets ==
+
+
+== cargo test --locked --no-default-features --features mlkem-pqcrypto --doc ==
+
+
+== cargo check --locked --no-default-features --features production --lib ==
+
+
+== cargo test --locked --no-default-features --features production --lib ==
+
+
+== cargo check --locked --no-default-features --features production --examples ==
+
+
+=============== FLOW 1 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_1 ==
+
+
+=============== FLOW 2 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_2 ==
+
+
+=============== FLOW 3 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_3 ==
+
+
+=============== FLOW 4 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_4 ==
+
+
+=============== FLOW 5 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_5 ==
+
+
+=============== FLOW 6 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_6 ==
+
+
+=============== FLOW 7 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_7 ==
+
+
+=============== FLOW 8 ===============
+
+== cargo run --locked --release --no-default-features --features mlkem-pqcrypto --example flow_8 ==
+
+
+== cargo clippy --locked --no-default-features --features production --lib -- -D warnings ==
+
+
+
+PASS: all checks executed by this script passed.
+Log file: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production-10-11\SafeMeet_E2EE_0112_validation.log
+NOTE: this does not certify production all-targets integration, state migration or security audit.
+**********************
+Windows PowerShell transcript end
+End time: 20261110111801
+**********************

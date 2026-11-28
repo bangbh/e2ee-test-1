@@ -1,0 +1,18 @@
+COMMAND: cargo test --no-default-features --features production --test e2ee_p0_room_epoch_policy
+TIMESTAMP: 2026-06-20T23:19:45.0944896+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+
+
+running 5 tests
+test removed_or_non_member_recipient_cannot_receive_room_key_even_if_device_is_verified ... ok
+test room_key_share_is_allowed_when_room_and_member_epochs_are_current ... ok
+test stale_room_epoch_cannot_receive_room_key ... ok
+test stale_member_epoch_cannot_receive_room_key ... ok
+test future_or_mismatched_epoch_values_are_not_accepted_as_current_state ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\e2ee_p0_room_epoch_policy.rs (target\debug\deps\e2ee_p0_room_epoch_policy-f341bee5a8a26d55.exe)
+
+EXIT_CODE: 0

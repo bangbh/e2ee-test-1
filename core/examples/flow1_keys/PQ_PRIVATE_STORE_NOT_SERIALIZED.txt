@@ -1,0 +1,3 @@
+PQEpochPrivateKeyStore was created in memory.
+safe-e2ee-core v0.1.1 currently does not expose a public full-store serialization/export API.
+Therefore private PQ epoch prekeys are NOT written here.

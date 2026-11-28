@@ -1,0 +1,19 @@
+[package]
+name = "safe-e2ee-core-stateful-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+safe-e2ee-core = { path = "../..", default-features = false, features = ["mlkem-pqcrypto"] }
+
+[[bin]]
+name = "ec_pq_epoch_trace_fuzz"
+path = "fuzz_targets/ec_pq_epoch_trace_fuzz.rs"
+test = false
+doc = false
+bench = false

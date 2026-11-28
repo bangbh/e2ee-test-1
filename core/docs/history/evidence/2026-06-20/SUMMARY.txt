@@ -1,0 +1,34 @@
+COMMAND: evidence summary
+TIMESTAMP: 2026-06-20T23:19:56.4990687+07:00
+WORKING_DIRECTORY: C:\Users\admin\Documents\Dev_PQ\safe-e2ee-core-production
+FEATURES: production
+
+RESULTS:
+git_status                                       PASS     exit=0 ok
+git_rev_parse_head                               PASS     exit=0 ok
+rustc_version                                    PASS     exit=0 ok
+cargo_version                                    PASS     exit=0 ok
+cargo_fmt_check                                  PASS     exit=0 ok
+cargo_clippy                                     PASS     exit=0 ok
+cargo_test_tests                                 PASS     exit=0 ok
+cargo_test_full                                  PASS     exit=0 ok
+test_e2ee_alice_bob_full_system_flow             PASS     exit=0 ok
+test_e2ee_p0_common_smoke                        PASS     exit=0 ok
+test_e2ee_p0_room_key_policy                     PASS     exit=0 ok
+test_e2ee_p0_room_epoch_policy                   PASS     exit=0 ok
+test_e2ee_p0_cross_context_replay                PASS     exit=0 ok
+test_e2ee_p0_storage_rollback                    PASS     exit=0 ok
+test_e2ee_p0_parser_negative_vectors             PASS     exit=0 ok
+test_e2ee_p0_handshake_downgrade                 PASS     exit=0 ok
+test_e2ee_p0_multi_device_rotation               PASS     exit=0 ok
+test_e2ee_p0_concurrency_race                    PASS     exit=0 ok
+test_e2ee_p0_anti_rollback_marker                PASS     exit=0 ok
+test_e2ee_p1_backup_export_recovery              PASS     exit=0 ok
+test_e2ee_p1_identity_evidence_kt_cross_signing  PASS     exit=0 ok
+test_e2ee_p1_secret_store_redaction_contract     PASS     exit=0 ok
+test_e2ee_p1_release_audit_gate                  PASS     exit=0 ok
+test_e2ee_p2_production_api_surface              PASS     exit=0 ok
+test_e2ee_p2_transactional_decrypt_contract      PASS     exit=0 ok
+
+OVERALL: PASS
+EXIT_CODE: 0
